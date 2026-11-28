@@ -1,8 +1,8 @@
 # CSDS 611 transcription glossary
 
-This is the Scribe v3 keyterm list for the Fall 2026 lecture recordings. It draws from all 18 [Markdown slide decks](README.md#slides-by-lecture), lectures 02–19, including their equations and examples. Each bullet under **Keyterms** is one literal entry to send, in the order shown.
+This is the Scribe v3 keyterm list for the Fall 2026 lecture recordings. It draws from all 18 [Markdown slide decks](../lecture-slides/README.md#slides-by-lecture), lectures 02–19, including their equations and examples. Each bullet under **Keyterms** is one literal entry to send, in the order shown.
 
-Use the current course-wide list for each recording because the [recording-to-deck mapping](README.md#recordings-by-date) is still unverified. The glossary covers slide vocabulary, plausible spoken forms of notation, and terms added after reviewing transcripts. The dated additions below preserve the order of earlier versions. Each transcript identifies the version it used by term count and hash.
+Use the current course-wide list for each recording because the [recording-to-deck mapping](../lecture-slides/README.md#recordings-by-date) is still unverified. The glossary covers slide vocabulary, plausible spoken forms of notation, and terms added after reviewing transcripts. The dated additions below preserve the order of earlier versions. Each transcript identifies the version it used by term count and hash.
 
 ## Keyterms
 
@@ -355,8 +355,8 @@ These entries are plausible readings of notation in the slides. The speaker's pr
 
 ## Terms to check against the audio
 
-- **Bayes factor and posterior odds.** The Bayes factor multiplies the prior odds to give the posterior odds. See [lecture 09](<CSDS 611 - Lecture 09 - Bayesian Hypothesis Tests.md>).
-- **Precision, variance, and standard deviation.** In the scalar Gaussian model, precision is inverse variance. Check what the speaker says before converting it to notation. See [lecture 06](<CSDS 611 - Lecture 06 - Gaussian Random Scalars.md>).
-- **Positive definite and positive semidefinite.** A covariance matrix being factored and a kernel required to give valid covariance matrices appear in different contexts. See [lectures 07](<CSDS 611 - Lecture 07 - Gaussian Vectors - Transformations and Covariance Factors.md>) and [16](<CSDS 611 - Lecture 16 - Kernel Regression.md>).
-- **Sharp, star, and prime.** Listen for the suffixes on variables. In GP regression, the slides use sharp for observed inputs and star for prediction locations. See [lecture 18](<CSDS 611 - Lecture 18 - Gaussian Process Regression.md>).
-- **Ioannis and Se7en.** Use the printed spelling when discussing the recommendation example. The text conversion sometimes reads `Ioannis` as `loannis`. See [lecture 12 PDF](<CSDS 611 - Lecture 12 - Applied Decision Problems.pdf>).
+- **Bayes factor and posterior odds.** The Bayes factor multiplies the prior odds to give the posterior odds. See [lecture 09](<../lecture-slides/CSDS 611 - Lecture 09 - Bayesian Hypothesis Tests.md>).
+- **Precision, variance, and standard deviation.** In the scalar Gaussian model, precision is inverse variance. Check what the speaker says before converting it to notation. See [lecture 06](<../lecture-slides/CSDS 611 - Lecture 06 - Gaussian Random Scalars.md>).
+- **Positive definite and positive semidefinite.** A covariance matrix being factored and a kernel required to give valid covariance matrices appear in different contexts. See [lectures 07](<../lecture-slides/CSDS 611 - Lecture 07 - Gaussian Vectors - Transformations and Covariance Factors.md>) and [16](<../lecture-slides/CSDS 611 - Lecture 16 - Kernel Regression.md>).
+- **Sharp, star, and prime.** Listen for the suffixes on variables. In GP regression, the slides use sharp for observed inputs and star for prediction locations. See [lecture 18](<../lecture-slides/CSDS 611 - Lecture 18 - Gaussian Process Regression.md>).
+- **Ioannis and Se7en.** Use the printed spelling when discussing the recommendation example. The text conversion sometimes reads `Ioannis` as `loannis`. See [lecture 12 PDF](<../lecture-slides/CSDS 611 - Lecture 12 - Applied Decision Problems.pdf>).

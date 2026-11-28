@@ -1,6 +1,6 @@
 # Reading CSDS 611 Lecture Sources
 
-This file governs work in `lectures/`. The root also routes here whenever an
+This file governs work in `lecture-slides/`. The root also routes here whenever an
 assignment or question uses lecture evidence. Preserve the original PDFs and
 their Markdown transcriptions when organizing the files.
 
@@ -14,6 +14,8 @@ start with the local search below.
 
 Lecture files use `CSDS 611 - Lecture NN - Topic` as their basename.
 A PDF and its Markdown transcription share that basename when both exist.
+Audio, Scribe transcripts, the glossary, review log, and Goodnotes metadata
+live in the parallel `../lecture-recordings/` directory.
 See the [local slide index](README.md#slides-by-lecture) for the available files.
 
 When mapping numbered slide decks to class dates or recordings, use the
@@ -25,9 +27,9 @@ project sessions, and meetings replaced by office hours.
 Search from the repository root, for example:
 
 ```sh
-rg -n -i 'marginal likelihood|hypothesis|posterior odds' lectures/"CSDS 611 - Lecture "*.md
-rg -n -i 'conditionals|Cholesky|predictive|positive semi' lectures/"CSDS 611 - Lecture "*.md
-rg -n -F '\Phi' 'lectures/CSDS 611 - Lecture 13 - Linear Regression.md'
+rg -n -i 'marginal likelihood|hypothesis|posterior odds' lecture-slides/"CSDS 611 - Lecture "*.md
+rg -n -i 'conditionals|Cholesky|predictive|positive semi' lecture-slides/"CSDS 611 - Lecture "*.md
+rg -n -F '\Phi' 'lecture-slides/CSDS 611 - Lecture 13 - Linear Regression.md'
 ```
 
 Try descriptive synonyms as well as symbols: evidence/marginal likelihood,

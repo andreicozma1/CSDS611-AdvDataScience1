@@ -27,7 +27,7 @@ topics, slide references, equations, figures, and source corrections. Browse in
 [lecture order](https://app.notion.com/p/341ee83111d3494594a421e2221c95fb?v=40af723fb8cc811186ef000cbda7c787)
 or use the library's **Find a topic** view.
 
-Read the [slide-reading instructions](lectures/AGENTS.md) before citing lecture
+Read the [slide-reading instructions](lecture-slides/AGENTS.md) before citing lecture
 evidence. They explain how to search local Markdown, verify equations and
 figures in the original PDFs, and combine evidence across decks. If Notion is
 unavailable, use the same local workflow.
@@ -41,7 +41,7 @@ independent derivations. For the coin test, start with the
 
 Lectures 02–21 are listed in deck order. Each link opens the corresponding
 Notion lecture page with its notes, slide references, and sources. For local
-files, see the [slide index](lectures/README.md#slides-by-lecture).
+files, see the [slide index](lecture-slides/README.md#slides-by-lecture).
 
 - [Lecture 02 — BO preliminaries](https://app.notion.com/40af723fb8cc8168b497f24bc8d5a2fd). Optimization,
   surrogates, the BO loop, exploration/exploitation, acquisition, roadmap.
@@ -97,7 +97,7 @@ when they are retained. Check the source, PDF, and references after a rename.
 
 This convention applies to student-authored solutions. Keep instructor-provided
 assignment prompts and source archives under their source filenames. Use the
-[lecture filename convention](lectures/AGENTS.md#locate-only-the-necessary-material)
+[lecture filename convention](lecture-slides/AGENTS.md#locate-only-the-necessary-material)
 for lecture files. Follow an explicit assignment submission filename if one is given.
 
 ## Student report voice and structure

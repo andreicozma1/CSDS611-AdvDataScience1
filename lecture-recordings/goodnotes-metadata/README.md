@@ -6,7 +6,8 @@ Extracted 17 unique audio clips totaling 17 h 32 min 28 s of playback. The four 
 
 - [Recording inventory](recordings.csv) gives one row per unique clip.
 - [Detailed metadata](recordings.json) preserves both source observations, including the older duplicate copies, raw event fields, replay anchors, media tags, and hashes.
-- The [lecture directory](../README.md#recordings-by-date) holds the 17 original AAC-LC streams in MP4 containers, all mono at 22,050 Hz. The CSV and JSON retain paths from the original extraction layout.
+- The 17 original AAC-LC streams are in [lecture-recordings/](../), in MP4 containers, all mono at 22,050 Hz; the [recording index](../../lecture-slides/README.md#recordings-by-date) also lists later additions.
+- The CSV and JSON retain paths from the original extraction layout.
 
 ## Dates and coverage
 

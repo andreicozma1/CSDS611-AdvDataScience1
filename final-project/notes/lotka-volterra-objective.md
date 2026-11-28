@@ -63,8 +63,8 @@ regression slide require a fixed design matrix. Here the predicted populations
 depend nonlinearly on the rates through the ODE solution, so we evaluate the
 loss by solving the system for each candidate.
 
-- [Lecture 13, slides 4–5](<../lectures/CSDS 611 - Lecture 13 - Linear Regression.pdf#page=4>) gives the residual norm and the fixed-design least-squares problem.
-- [Lecture 20, slides 2 and 4](<../lectures/CSDS 611 - Lecture 20 - Bayesian Optimization - Surrogates.pdf#page=2>) connects a bounded search space to a scalar objective evaluated at each query.
+- [Lecture 13, slides 4–5](<../../lecture-slides/CSDS 611 - Lecture 13 - Linear Regression.pdf#page=4>) gives the residual norm and the fixed-design least-squares problem.
+- [Lecture 20, slides 2 and 4](<../../lecture-slides/CSDS 611 - Lecture 20 - Bayesian Optimization - Surrogates.pdf#page=2>) connects a bounded search space to a scalar objective evaluated at each query.
 
 ## 2. Integrate once per objective call
 

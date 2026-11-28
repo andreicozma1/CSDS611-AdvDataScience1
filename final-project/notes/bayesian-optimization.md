@@ -47,7 +47,7 @@ Use **Follow-up attempts** on progress axes that include failed solver calls.
 | Runner | Sequence attempts, save outcomes, and resume | `run_bo.py` |
 
 The assignment's [Step 2 handout](../project_step_2.pdf) and
-[lecture sources](../../lectures/README.md) motivate the GP surrogate and
+[lecture sources](../../lecture-slides/README.md) motivate the GP surrogate and
 sequential acquisition loop. The numerical solver, GP, acquisition rule, and
 acquisition optimizer have separate settings.
 

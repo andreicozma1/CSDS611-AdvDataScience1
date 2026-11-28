@@ -1,7 +1,9 @@
 # CSDS 611 lecture materials
 
-This directory contains the Fall 2026 lecture slides and their Markdown
-transcriptions, plus the Goodnotes recordings and their Scribe v3 transcripts.
+This directory contains the Fall 2026 lecture slide PDFs and their Markdown
+conversions. The matching Goodnotes audio, Scribe transcripts, glossary,
+review log, and metadata live in [lecture-recordings/](../lecture-recordings/).
+This README indexes both collections and their class schedule.
 
 [Slides by lecture](#slides-by-lecture) · [Class schedule](#class-schedule) · [Recordings by date](#recordings-by-date)
 
@@ -118,12 +120,12 @@ Whether an introductory Lecture 01 deck existed is unverified.
 
 - **Semester boundaries and university holidays:** the [official UTK calendar](https://registrar.utk.edu/wp-content/uploads/sites/4/2025/12/2026-2027-Published-Calendar.pdf) lists the August 17 start, October 6 fall break, November 3 Election Day holiday, November 25–27 Thanksgiving recess, and December 1 end.
 - **August 18 introduction:** the professor’s [August 12 welcome email](https://mail.google.com/mail/u/?authuser=acozma%40vols.utk.edu#all/19ff6db5030725f9) gives the first meeting date and describes introductions and syllabus review.
-- **Recorded lectures:** the [review log](transcript-review.md) records transcript-to-slide comparisons, with two older associations clarified here: October 27 maps primarily to Lecture 18, and November 5 to Lecture 20.
+- **Recorded lectures:** the [review log](../lecture-recordings/transcript-review.md) records transcript-to-slide comparisons, with two older associations clarified here: October 27 maps primarily to Lecture 18, and November 5 to Lecture 20.
 - **September 15 / Lecture 09:** the [Canvas upload notification](https://mail.google.com/mail/u/?authuser=acozma%40vols.utk.edu#all/1a0a6af804b1fd87) names `meeting_09.pdf` and `meeting_08.pdf`, with the surrounding recordings supporting September 15 for Lecture 09.
-- **October 15 / Lecture 17:** the [October 13 transcript, 03:41](2026-10-13_09627C3C.scribe-v3.md) previews Gaussian processes for the next lecture, and [Lecture 17’s PDF](<CSDS 611 - Lecture 17 - Gaussian Processes.pdf>) has a creation timestamp of October 15, 3:44:46 p.m. Eastern.
-- **Travel cancellations:** the [October 13 transcript, 02:11](2026-10-13_09627C3C.scribe-v3.md) explicitly announces no class the following Tuesday and Thursday because the professor is traveling; the conference purpose remains unverified.
-- **Other no-class announcements:** the [October 1 transcript, 00:00–00:44](2026-10-01_9A3E8C58.scribe-v3.md) announces the October 6 break, and the [October 29 transcript, 00:38](2026-10-29_B21AFBFC.scribe-v3.md) announces no class on November 3.
-- **Project sessions:** the [November 10 briefing](2026-11-10_8F5F2BB7.scribe-v3.md) gives the [project schedule](../final-project/README.md#schedule), and Canvas upload notifications corroborate [Step 1 on November 12](https://mail.google.com/mail/u/?authuser=acozma%40vols.utk.edu#all/1a1d50a306a4226c), [Step 2 on November 17](https://mail.google.com/mail/u/?authuser=acozma%40vols.utk.edu#all/1a1eae7db944af61), and [Step 3 on November 19](https://mail.google.com/mail/u/?authuser=acozma%40vols.utk.edu#all/1a1f53b54dee154c).
+- **October 15 / Lecture 17:** the [October 13 transcript, 03:41](../lecture-recordings/2026-10-13_09627C3C.scribe-v3.md) previews Gaussian processes for the next lecture, and [Lecture 17’s PDF](<CSDS 611 - Lecture 17 - Gaussian Processes.pdf>) has a creation timestamp of October 15, 3:44:46 p.m. Eastern.
+- **Travel cancellations:** the [October 13 transcript, 02:11](../lecture-recordings/2026-10-13_09627C3C.scribe-v3.md) explicitly announces no class the following Tuesday and Thursday because the professor is traveling; the conference purpose remains unverified.
+- **Other no-class announcements:** the [October 1 transcript, 00:00–00:44](../lecture-recordings/2026-10-01_9A3E8C58.scribe-v3.md) announces the October 6 break, and the [October 29 transcript, 00:38](../lecture-recordings/2026-10-29_B21AFBFC.scribe-v3.md) announces no class on November 3.
+- **Project sessions:** the [November 10 briefing](../lecture-recordings/2026-11-10_8F5F2BB7.scribe-v3.md) gives the [project schedule](../final-project/README.md#schedule), and Canvas upload notifications corroborate [Step 1 on November 12](https://mail.google.com/mail/u/?authuser=acozma%40vols.utk.edu#all/1a1d50a306a4226c), [Step 2 on November 17](https://mail.google.com/mail/u/?authuser=acozma%40vols.utk.edu#all/1a1eae7db944af61), and [Step 3 on November 19](https://mail.google.com/mail/u/?authuser=acozma%40vols.utk.edu#all/1a1f53b54dee154c).
 - **Office hours and deadline:** the professor’s [November 20 email](https://mail.google.com/mail/u/?authuser=acozma%40vols.utk.edu#all/1a1f9126c47adccc) confirms class met November 19, replaces November 24 and December 1 meetings with office hours, and sets the final project deadline to December 1.
 
 Upload dates and PDF creation dates support the reconstruction but do not
@@ -134,8 +136,8 @@ Canvas instructions or later announcements.
 
 Select a date to open the audio. When available, the transcript links include
 readable Markdown and the original Scribe v3 JSON with word timestamps. The
-[review log](transcript-review.md) records uncertain wording, speaker labels,
-and technical corrections. The [glossary](transcription-glossary.md) lists the
+[review log](../lecture-recordings/transcript-review.md) records uncertain wording, speaker labels,
+and technical corrections. The [glossary](../lecture-recordings/transcription-glossary.md) lists the
 keyterms used during transcription.
 
 Dates use Eastern time. See the [class schedule](#class-schedule) for slide-deck
@@ -143,21 +145,21 @@ mappings and confidence labels; some recordings cover only part of a class.
 
 | Recording date | Playback duration | Transcript |
 | --- | ---: | --- |
-| [2026-08-20](2026-08-20_FB8DE074.m4a) | 66:23 | [Markdown](2026-08-20_FB8DE074.scribe-v3.md) · [Timed JSON](2026-08-20_FB8DE074.scribe-v3.json) |
-| [2026-08-25](2026-08-25_3D786893.m4a) | 64:46 | [Markdown](2026-08-25_3D786893.scribe-v3.md) · [Timed JSON](2026-08-25_3D786893.scribe-v3.json) |
-| [2026-08-27](2026-08-27_0A2DB600.m4a) | 58:16 | [Markdown](2026-08-27_0A2DB600.scribe-v3.md) · [Timed JSON](2026-08-27_0A2DB600.scribe-v3.json) |
-| [2026-09-01](2026-09-01_D708E20C.m4a) | 67:01 | [Markdown](2026-09-01_D708E20C.scribe-v3.md) · [Timed JSON](2026-09-01_D708E20C.scribe-v3.json) |
-| [2026-09-03](2026-09-03_C995A7EF.m4a) | 59:27 | [Markdown](2026-09-03_C995A7EF.scribe-v3.md) · [Timed JSON](2026-09-03_C995A7EF.scribe-v3.json) |
-| [2026-09-08](2026-09-08_FE79D51A.m4a) | 66:58 | [Markdown](2026-09-08_FE79D51A.scribe-v3.md) · [Timed JSON](2026-09-08_FE79D51A.scribe-v3.json) |
-| [2026-09-10](2026-09-10_349E6F2E.m4a) | 65:44 | [Markdown](2026-09-10_349E6F2E.scribe-v3.md) · [Timed JSON](2026-09-10_349E6F2E.scribe-v3.json) |
-| [2026-09-17](2026-09-17_0EF7DF90.m4a) | 61:11 | [Markdown](2026-09-17_0EF7DF90.scribe-v3.md) · [Timed JSON](2026-09-17_0EF7DF90.scribe-v3.json) |
-| [2026-09-22](2026-09-22_0C09C6AA.m4a) | 48:10 | [Markdown](2026-09-22_0C09C6AA.scribe-v3.md) · [Timed JSON](2026-09-22_0C09C6AA.scribe-v3.json) |
-| [2026-09-24](2026-09-24_2C2C7B9F.m4a) | 76:26 | [Markdown](2026-09-24_2C2C7B9F.scribe-v3.md) · [Timed JSON](2026-09-24_2C2C7B9F.scribe-v3.json) |
-| [2026-09-29](2026-09-29_17950960.m4a) | 60:43 | [Markdown](2026-09-29_17950960.scribe-v3.md) · [Timed JSON](2026-09-29_17950960.scribe-v3.json) |
-| [2026-10-01](2026-10-01_9A3E8C58.m4a) | 51:14 | [Markdown](2026-10-01_9A3E8C58.scribe-v3.md) · [Timed JSON](2026-10-01_9A3E8C58.scribe-v3.json) |
-| [2026-10-08](2026-10-08_52291E85.m4a) | 60:12 | [Markdown](2026-10-08_52291E85.scribe-v3.md) · [Timed JSON](2026-10-08_52291E85.scribe-v3.json) |
-| [2026-10-13](2026-10-13_09627C3C.m4a) | 58:25 | [Markdown](2026-10-13_09627C3C.scribe-v3.md) · [Timed JSON](2026-10-13_09627C3C.scribe-v3.json) |
-| [2026-10-27](2026-10-27_0AF31E51.m4a) | 53:54 | [Markdown](2026-10-27_0AF31E51.scribe-v3.md) · [Timed JSON](2026-10-27_0AF31E51.scribe-v3.json) |
-| [2026-10-29](2026-10-29_B21AFBFC.m4a) | 64:10 | [Markdown](2026-10-29_B21AFBFC.scribe-v3.md) · [Timed JSON](2026-10-29_B21AFBFC.scribe-v3.json) |
-| [2026-11-05](2026-11-05_13D4A044.m4a) | 69:27 | [Markdown](2026-11-05_13D4A044.scribe-v3.md) · [Timed JSON](2026-11-05_13D4A044.scribe-v3.json) |
-| [2026-11-10](2026-11-10_8F5F2BB7.m4a) | 65:57 | [Markdown](2026-11-10_8F5F2BB7.scribe-v3.md) · [Timed JSON](2026-11-10_8F5F2BB7.scribe-v3.json) |
+| [2026-08-20](../lecture-recordings/2026-08-20_FB8DE074.m4a) | 66:23 | [Markdown](../lecture-recordings/2026-08-20_FB8DE074.scribe-v3.md) · [Timed JSON](../lecture-recordings/2026-08-20_FB8DE074.scribe-v3.json) |
+| [2026-08-25](../lecture-recordings/2026-08-25_3D786893.m4a) | 64:46 | [Markdown](../lecture-recordings/2026-08-25_3D786893.scribe-v3.md) · [Timed JSON](../lecture-recordings/2026-08-25_3D786893.scribe-v3.json) |
+| [2026-08-27](../lecture-recordings/2026-08-27_0A2DB600.m4a) | 58:16 | [Markdown](../lecture-recordings/2026-08-27_0A2DB600.scribe-v3.md) · [Timed JSON](../lecture-recordings/2026-08-27_0A2DB600.scribe-v3.json) |
+| [2026-09-01](../lecture-recordings/2026-09-01_D708E20C.m4a) | 67:01 | [Markdown](../lecture-recordings/2026-09-01_D708E20C.scribe-v3.md) · [Timed JSON](../lecture-recordings/2026-09-01_D708E20C.scribe-v3.json) |
+| [2026-09-03](../lecture-recordings/2026-09-03_C995A7EF.m4a) | 59:27 | [Markdown](../lecture-recordings/2026-09-03_C995A7EF.scribe-v3.md) · [Timed JSON](../lecture-recordings/2026-09-03_C995A7EF.scribe-v3.json) |
+| [2026-09-08](../lecture-recordings/2026-09-08_FE79D51A.m4a) | 66:58 | [Markdown](../lecture-recordings/2026-09-08_FE79D51A.scribe-v3.md) · [Timed JSON](../lecture-recordings/2026-09-08_FE79D51A.scribe-v3.json) |
+| [2026-09-10](../lecture-recordings/2026-09-10_349E6F2E.m4a) | 65:44 | [Markdown](../lecture-recordings/2026-09-10_349E6F2E.scribe-v3.md) · [Timed JSON](../lecture-recordings/2026-09-10_349E6F2E.scribe-v3.json) |
+| [2026-09-17](../lecture-recordings/2026-09-17_0EF7DF90.m4a) | 61:11 | [Markdown](../lecture-recordings/2026-09-17_0EF7DF90.scribe-v3.md) · [Timed JSON](../lecture-recordings/2026-09-17_0EF7DF90.scribe-v3.json) |
+| [2026-09-22](../lecture-recordings/2026-09-22_0C09C6AA.m4a) | 48:10 | [Markdown](../lecture-recordings/2026-09-22_0C09C6AA.scribe-v3.md) · [Timed JSON](../lecture-recordings/2026-09-22_0C09C6AA.scribe-v3.json) |
+| [2026-09-24](../lecture-recordings/2026-09-24_2C2C7B9F.m4a) | 76:26 | [Markdown](../lecture-recordings/2026-09-24_2C2C7B9F.scribe-v3.md) · [Timed JSON](../lecture-recordings/2026-09-24_2C2C7B9F.scribe-v3.json) |
+| [2026-09-29](../lecture-recordings/2026-09-29_17950960.m4a) | 60:43 | [Markdown](../lecture-recordings/2026-09-29_17950960.scribe-v3.md) · [Timed JSON](../lecture-recordings/2026-09-29_17950960.scribe-v3.json) |
+| [2026-10-01](../lecture-recordings/2026-10-01_9A3E8C58.m4a) | 51:14 | [Markdown](../lecture-recordings/2026-10-01_9A3E8C58.scribe-v3.md) · [Timed JSON](../lecture-recordings/2026-10-01_9A3E8C58.scribe-v3.json) |
+| [2026-10-08](../lecture-recordings/2026-10-08_52291E85.m4a) | 60:12 | [Markdown](../lecture-recordings/2026-10-08_52291E85.scribe-v3.md) · [Timed JSON](../lecture-recordings/2026-10-08_52291E85.scribe-v3.json) |
+| [2026-10-13](../lecture-recordings/2026-10-13_09627C3C.m4a) | 58:25 | [Markdown](../lecture-recordings/2026-10-13_09627C3C.scribe-v3.md) · [Timed JSON](../lecture-recordings/2026-10-13_09627C3C.scribe-v3.json) |
+| [2026-10-27](../lecture-recordings/2026-10-27_0AF31E51.m4a) | 53:54 | [Markdown](../lecture-recordings/2026-10-27_0AF31E51.scribe-v3.md) · [Timed JSON](../lecture-recordings/2026-10-27_0AF31E51.scribe-v3.json) |
+| [2026-10-29](../lecture-recordings/2026-10-29_B21AFBFC.m4a) | 64:10 | [Markdown](../lecture-recordings/2026-10-29_B21AFBFC.scribe-v3.md) · [Timed JSON](../lecture-recordings/2026-10-29_B21AFBFC.scribe-v3.json) |
+| [2026-11-05](../lecture-recordings/2026-11-05_13D4A044.m4a) | 69:27 | [Markdown](../lecture-recordings/2026-11-05_13D4A044.scribe-v3.md) · [Timed JSON](../lecture-recordings/2026-11-05_13D4A044.scribe-v3.json) |
+| [2026-11-10](../lecture-recordings/2026-11-10_8F5F2BB7.m4a) | 65:57 | [Markdown](../lecture-recordings/2026-11-10_8F5F2BB7.scribe-v3.md) · [Timed JSON](../lecture-recordings/2026-11-10_8F5F2BB7.scribe-v3.json) |

@@ -42,8 +42,8 @@ settings and acquisition functions used a fixed list of follow-up rates.
 
 The report is due after Thanksgiving. The November 5 lecture mentioned both
 the Tuesday after Thanksgiving (December 1) and December 3. Check Canvas for
-the exact deadline. [November 5 transcript, 00:03:58–00:04:21](../lectures/2026-11-05_13D4A044.scribe-v3.md)
-· [November 10 transcript, 00:00:40–00:02:15](../lectures/2026-11-10_8F5F2BB7.scribe-v3.md)
+the exact deadline. [November 5 transcript, 00:03:58–00:04:21](../lecture-recordings/2026-11-05_13D4A044.scribe-v3.md)
+· [November 10 transcript, 00:00:40–00:02:15](../lecture-recordings/2026-11-10_8F5F2BB7.scribe-v3.md)
 
 ## What we know
 
@@ -51,14 +51,14 @@ the exact deadline. [November 5 transcript, 00:03:58–00:04:21](../lectures/202
   is worth **40%** of the course grade. [Syllabus, p. 3](../CSDS_611_syllabus.pdf#page=3)
 - The lecture setup uses a real-valued scalar objective over a bounded search
   space. A Gaussian-process surrogate guides the choice of new evaluation
-  points. [Lecture 20, slides 2–6](<../lectures/CSDS 611 - Lecture 20 - Bayesian Optimization - Surrogates.pdf>)
+  points. [Lecture 20, slides 2–6](<../lecture-slides/CSDS 611 - Lecture 20 - Bayesian Optimization - Surrogates.pdf>)
 - Steps 1 and 2 specify a least-squares objective over four continuous rate
   intervals, about 50 initial space-filling queries, an assessment of raw versus
   log objective values, and GP hyperparameter fitting on the initial data.
   [Step 2 handout](project_step_2.pdf)
 - Each group member is expected to contribute. The professor allows AI as an aid
-  alongside the group's own work. [November 5, 00:02:43–00:03:33](../lectures/2026-11-05_13D4A044.scribe-v3.md)
-  · [October 13, 00:00:00–00:01:22](../lectures/2026-10-13_09627C3C.scribe-v3.md)
+  alongside the group's own work. [November 5, 00:02:43–00:03:33](../lecture-recordings/2026-11-05_13D4A044.scribe-v3.md)
+  · [October 13, 00:00:00–00:01:22](../lecture-recordings/2026-10-13_09627C3C.scribe-v3.md)
 
 ## Details to confirm on Canvas
 
@@ -69,9 +69,9 @@ the exact deadline. [November 5 transcript, 00:03:58–00:04:21](../lectures/202
 
 | Reference | Topic |
 | --- | --- |
-| [Lecture 19, slides 2–5](<../lectures/CSDS 611 - Lecture 19 - Implementing Gaussian Process Regression.pdf>) | GP predictions and efficient Cholesky updates. |
-| [Lecture 20, slides 2–6](<../lectures/CSDS 611 - Lecture 20 - Bayesian Optimization - Surrogates.pdf>) | Objective, surrogate, initial design, and optimization loop. |
-| [Lecture 21, slides 3–10](<../lectures/CSDS 611 - Lecture 21 - Bayesian Optimization - Acquisition Functions.pdf>) | Acquisition rules and the setup for the worked example. |
-| [November 10, 00:48:08 onward](../lectures/2026-11-10_8F5F2BB7.scribe-v3.md) | Worked example with a running best-value plot. |
+| [Lecture 19, slides 2–5](<../lecture-slides/CSDS 611 - Lecture 19 - Implementing Gaussian Process Regression.pdf>) | GP predictions and efficient Cholesky updates. |
+| [Lecture 20, slides 2–6](<../lecture-slides/CSDS 611 - Lecture 20 - Bayesian Optimization - Surrogates.pdf>) | Objective, surrogate, initial design, and optimization loop. |
+| [Lecture 21, slides 3–10](<../lecture-slides/CSDS 611 - Lecture 21 - Bayesian Optimization - Acquisition Functions.pdf>) | Acquisition rules and the setup for the worked example. |
+| [November 10, 00:48:08 onward](../lecture-recordings/2026-11-10_8F5F2BB7.scribe-v3.md) | Worked example with a running best-value plot. |
 
-See the [lecture and recording index](../lectures/README.md) for the full collection.
+See the [lecture and recording index](../lecture-slides/README.md) for the full collection.
