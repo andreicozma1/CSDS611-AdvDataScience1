@@ -1,5 +1,11 @@
 # RK4 step refinement
 
+**Completed diagnostic, not a current step-selection plan.** Direct-integration
+results below remain valid historical measurements. The selected candidate now
+uses a quadrature period plus folded Numba RK4; see the
+[current numerical strategy](lotka-volterra-objective.md#current-numerical-strategy).
+Further direct-step and RK4 period-step sweeps are deferred.
+
 ## Question and comparison
 
 How much do the predicted populations change when we halve RK4's step, and
@@ -147,11 +153,12 @@ objective call and change is the larger of the two population changes.
 
 ![RK4 runtime and prediction change](/Users/acozma/GitHub/CSDS611-AdvDataScience1/final-project/benchmarks/2026-11-19/rk4-step-refinement/figures/02-rk4-runtime-change--five-cases--v01.png)
 
-### Decision still open
+### Historical conclusion — next-step plan superseded
 
 No tested step has established stable full-interval predictions across
-these five cases. Keep $h=1/256$ provisional; the remaining 45 initial
-design scores and subsequent BO runs have not been launched.
+these five cases. Direct $h=1/256$ was provisional at that point. That
+initialization plan has since been superseded by the selected folded candidate;
+the observations above do not authorize another direct-step campaign.
 
 ### Verification
 
@@ -221,3 +228,18 @@ adopted and no further full-interval run was launched.
 - [New calls and predictions](../benchmarks/2026-11-19/rk4-step-refinement/calls.jsonl)
 - [Combined analysis](../benchmarks/2026-11-19/rk4-step-refinement/analysis.json)
 - [Decisions](decision-ledger.md)
+
+## Later folded RK4 qualification — November 24
+
+The [50-rate folded RK4 study](../benchmarks/2026-11-24/folded-rk4-fifty-halton/README.md)
+uses the exact seed-612 initial design and original population variables.
+It is separate from the direct-integration ladder above. The repaired period
+finder handles crossing direction, exact equilibrium, bounded-memory search,
+both return populations, and explicit refinement rejection.
+
+All 50 cases passed the return checks and conditional within-cycle prediction
+refinement, but only 18 passed the combined period/phase and prediction gates.
+The other 32 remain unresolved; no solver default or BO use was approved by
+these tests. The original prediction step `1/256` passed two finer conditional
+checks at only 10 rates. See the study record for tolerances, source snapshots,
+per-rate errors, and the distinction between conditional and full qualification.

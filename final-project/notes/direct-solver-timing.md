@@ -5,8 +5,10 @@ November 19, 2026
 We compared direct Numba RK4 and RK8 with SciPy's default RK45, DOP853, and
 LSODA at five fixed rate vectors. The retained custom settings completed all
 five cases. RK45 and DOP853 reached the 300-second cap in every case; LSODA
-completed one, failed twice, and timed out twice. These are runtime contenders;
-the forward solver for the next study is still a decision to make.
+completed one, failed twice, and timed out twice. These are historical direct
+benchmarks, not current BO contenders. The selected quadrature-period plus
+folded-RK4 candidate is recorded in the
+[current numerical strategy](lotka-volterra-objective.md#current-numerical-strategy).
 
 ## Workload and timing
 
@@ -151,10 +153,11 @@ ARM64 MacBook. Exact settings, versions, rates, and times are in the manifest.
 
 Saved predictions can be reused for an exact matching solver request and
 rescored if only the observations change. Their original wall times remain
-historical measurements. The provisional choice for the next initialization
-analysis is direct Numba RK4 at $h=1/256$. The user selected an
-[accuracy-first refinement check](rk4-step-refinement.md) before completing
-the remaining 45 initialization points.
+historical measurements. Direct Numba RK4 at $h=1/256$ was an earlier
+provisional initialization choice, followed by the
+[accuracy-first refinement check](rk4-step-refinement.md). That next-step plan
+was superseded on November 24; it is not a recommendation to complete the
+remaining direct-solver initialization scores.
 
 ## Default SciPy follow-up without a time limit
 

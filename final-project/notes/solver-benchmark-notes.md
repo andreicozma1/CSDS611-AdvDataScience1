@@ -1,14 +1,23 @@
 # Lotka–Volterra solver benchmark
 
+This note records multiple solver comparisons. Settings belong to their
+individual benchmarks and are not global defaults for later work; use the
+[decision ledger](decision-ledger.md) for current choices.
+
+The [current numerical strategy](lotka-volterra-objective.md#current-numerical-strategy)
+uses a quadrature period plus folded Numba RK4 for search. New integrations
+use log populations across solvers. The historical comparisons below retain
+their recorded coordinates, step sizes and tolerances.
+
 Step 1 asks us to implement a Runge–Kutta integrator and time one evaluation of
 the least-squares objective. The objective starts at `t = 0` with populations
 `[2.11; 1.35]` and uses both populations at all 27 observation times, through
 `t = 2,960,000`.
-[Assignment handout](project_step_1.pdf)
+[Assignment handout](../project_step_1.pdf)
 
 ## Benchmark setting
 
-Use `h = 0.15` for the benchmark rates `[0.12, 0.08, 0.15, 0.07]`.
+This benchmark used `h = 0.15` at rates `[0.12, 0.08, 0.15, 0.07]`.
 The reference sum of squared residuals was `1395.57677581`.
 
 | RK4 maximum step | Time | Largest absolute population error | Relative loss error |
@@ -65,7 +74,7 @@ timing ranges overlapped.
 
 ## Reproduce the comparison
 
-Run `benchmark_objective` from the [MATLAB directory](code/matlab/) for the default
+Run `benchmark_objective` from the [MATLAB directory](../code/matlab/) for the default
 RK4 timing. Pass a different third argument to repeat the step-size sweep.
 Run `validate_rk4` for the half-step, equilibrium, and short `ode45` checks.
 The corresponding direct `ode45` evaluation uses the observation times as
@@ -201,7 +210,7 @@ The `dopri5` sweep uses the same Runge–Kutta formula through SciPy's
 | DOP853 | `1e-10/1e-12` | 28.745 | 6.94e-4 | 8.10e-6 |
 | DOP853 | `3e-11/3e-13` | 33.182 | 1.94e-4 | 2.27e-6 |
 
-The [archived Python sweep](code/archive/benchmark_python_solvers.py)
+The [archived Python sweep](../code/archive/benchmark_python_solvers.py)
 reproduces the single-vector timings above. Run it from the code directory.
 It can reconstruct its reference without MATLAB. An optional
 `--matlab-reference` CSV provides the reference used in the original
@@ -309,7 +318,7 @@ The DOP853 and Radau short-orbit integrations in log populations are
 reference calculations outside the timer.
 
 The definitive run is in
-[`benchmarks/2026-11-12/python-ode-v02`](benchmarks/2026-11-12/python-ode-v02/).
+[`benchmarks/2026-11-12/python-ode-v02`](../benchmarks/2026-11-12/python-ode-v02/).
 Its manifest contains the exact rates, settings, output times, and library
 versions. The solve records include completed predictions and losses,
 numerical errors where the reference passed its checks, and explicit failure
@@ -352,7 +361,7 @@ being integrated, so it does not specify equal population-space error
 in the two runs. The RK4 maximum steps are `0.10`, `0.15`, and `0.25`.
 
 The run records are in
-[`benchmarks/2026-11-12/python-ode-log`](benchmarks/2026-11-12/python-ode-log/).
+[`benchmarks/2026-11-12/python-ode-log`](../benchmarks/2026-11-12/python-ode-log/).
 To repeat from the course repository root, use a new output directory:
 
 ```sh
@@ -400,8 +409,8 @@ in one warmed run. The reference ranking was recovered for both cases
 at all seven tested step sizes, even though the coarsest runs still had
 large prediction errors. This pilot covers two cases.
 
-[Summary](benchmarks/2026-11-12/periodic-rk4-pilot/summary.json) ·
-[Predictions at every CSV time](benchmarks/2026-11-12/periodic-rk4-pilot/predictions.csv)
+[Summary](../benchmarks/2026-11-12/periodic-rk4-pilot/summary.json) ·
+[Predictions at every CSV time](../benchmarks/2026-11-12/periodic-rk4-pilot/predictions.csv)
 
 Run from the course repository root with a new output directory:
 
@@ -422,9 +431,9 @@ An earlier report draft compared plain Python RK4, Numba RK4, DOP853 and LSODA t
 `solve_ivp`, and LSODA through `odeint` on a controlled trajectory.
 The equilibrium vector is derived from the given initial state. Increasing
 only the prey growth rate by 20% produces the moving case on `[0, 8]`.
-See the [measured comparison](benchmarks/2026-11-12/rk4-verification-v02.json)
-and the [reproduction script](code/archive/benchmark_rk4_verification.py).
-The [prior report assets](benchmarks/2026-11-12/full-interval-report-assets/)
+See the [measured comparison](../benchmarks/2026-11-12/rk4-verification-v02.json)
+and the [reproduction script](../code/archive/benchmark_rk4_verification.py).
+The [prior report assets](../benchmarks/2026-11-12/full-interval-report-assets/)
 belong to the full-interval experiments documented below.
 
 ## Full-interval solver comparisons
@@ -435,24 +444,24 @@ and use the equilibrium relations `theta1 = theta2*y0` and
 `theta3 = theta4*x0`. Increasing `theta1` by 20% gives
 `theta = (1.62, 1, 2.11, 1)`.
 
-- [Initial campaign](benchmarks/2026-11-12/direct-ode-comparison-300s/manifest.json):
+- [Initial campaign](../benchmarks/2026-11-12/direct-ode-comparison-300s/manifest.json):
   Python and Numba RK4 at `1/256`, `1/512`, and `1/1024`; RK45, DOP853,
   and LSODA through `solve_ivp`, plus LSODA through `odeint`. The adaptive
   settings were each API's defaults plus shared `(rtol, atol)` pairs
   `(1e-8, 1e-10)` and `(1e-10, 1e-12)`. The plan allowed three warmed calls
   per setting, with mean and sample SD for complete triplets, and a 300 s
   limit per call. The `odeint` campaign override was 200 million internal
-  steps per output interval; the [project wrapper](code/python/scipy_solvers.py)
+  steps per output interval; the [project wrapper](../code/python/scipy_solvers.py)
   defaults to 20 million. Neither setting is a wall-clock limit.
-- [Direct reference attempt](benchmarks/2026-11-12/direct-ode-comparison-300s/summary.json):
+- [Direct reference attempt](../benchmarks/2026-11-12/direct-ode-comparison-300s/summary.json):
   DOP853 reference settings were `(1e-11, 1e-13)` and `(1e-12, 1e-14)`,
   with a planned Numba RK4 cross-check through `h = 1/2048`. The direct
   reference did not pass the campaign's checks.
-- [Moderate sweep](benchmarks/2026-11-12/direct-ode-comparison-moderate-300s/manifest.json)
-  and [expanded sweep](benchmarks/2026-11-12/direct-ode-comparison-expanded-300s/summary.json):
+- [Moderate sweep](../benchmarks/2026-11-12/direct-ode-comparison-moderate-300s/manifest.json)
+  and [expanded sweep](../benchmarks/2026-11-12/direct-ode-comparison-expanded-300s/summary.json):
   the expanded comparison uses single timings, adds coarser RK4 steps, and
   keeps the 300 s limit. The saved summaries identify the exact settings and
-  source run for each timing. The [periodic reference verification](benchmarks/2026-11-12/direct-ode-comparison-expanded-300s/diagnostic-reference/README.md)
+  source run for each timing. The [periodic reference verification](../benchmarks/2026-11-12/direct-ode-comparison-expanded-300s/diagnostic-reference/README.md)
   shows agreement within about `1.2e-14` at the 27 times after period and
   integration refinement and a DOP853–Radau comparison.
 
@@ -466,7 +475,7 @@ and use the equilibrium relations `theta1 = theta2*y0` and
   A step cap of `0.125` improved the endpoint error through `t = 100,000`
   at unchanged tolerances in that diagnostic. Some RK45 and LSODA settings
   also damped the oscillations.
-- [MATLAB cross-check](benchmarks/2026-11-12/ode-solver-accuracy-investigation/matlab-cross-check/README.md):
+- [MATLAB cross-check](../benchmarks/2026-11-12/ode-solver-accuracy-investigation/matlab-cross-check/README.md):
   At `RelTol = 1e-8, AbsTol = 1e-10`, single warmed solves took 31.348 s
   for `ode45` and 78.410 s for `ode113`. Maximum prey/predator errors were
   `0.640 / 0.556` and `0.628 / 0.541`, respectively. Nearest-orbit

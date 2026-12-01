@@ -1,9 +1,24 @@
 # Interpreting fit error
 
-On the instructor’s Lotka–Volterra dataset, the best checked fit has an SSE of
+On the instructor’s Lotka–Volterra dataset, the retained historical checked fit has an SSE of
 **495.69**, a **45.4% reduction** from predicting each species’ observed mean
 at every time. The improvement is larger for predator, and a few substantial
 misses still account for most of the total error.
+
+## Historical checked fit
+
+The [earlier search campaigns](../benchmarks/archived-fit-searches/README.md)
+are archived in place. Their checked candidate remains useful for comparing
+fit quality, but its score is not a fresh result from the current BO workflow
+or evidence of a global minimum. Replacement search comparisons are pending.
+
+The retained rates are
+`(11.452967167008728, 2.0, 0.1, 0.5902581544167128)`.
+Their checked raw SSE is **495.687667856964**, prey RMSE is **2.447581573**,
+and predator RMSE is **3.516837636**. Both RMSEs use the same candidate and
+27 residuals per species. The score compares model predictions with the
+original assignment CSV, not with a synthetic reference dataset.
+[Saved rates, predictions, period, and checks](../benchmarks/2026-11-13/adaptive-phase-scan/summary.json)
 
 ## SSE and RMSE
 
@@ -54,7 +69,7 @@ with in-bounds rates $(1.35,1,2.11,1)$. [Data](../LV_data.csv) · [Model and rat
 | --- | ---: | ---: | ---: |
 | Separate species means | 907.38 | 4.10 | 0% |
 | Example score of 900 | 900.00 | 4.08 | 0.8% |
-| Best checked fit | 495.69 | 3.03 | 45.4% |
+| Historical checked fit | 495.69 | 3.03 | 45.4% |
 
 For the checked fit, prey RMSE falls from **2.87 to 2.45** and predator RMSE
 from **5.04 to 3.52**, relative to the separate means. Roughly **71%** of the
