@@ -8,28 +8,57 @@ to fitting a surrogate and running the optimization loop.
   implementations, saved results, and reproduction instructions.
 - [Report (Overleaf submodule)](report/) contains the LaTeX source and figures.
   The report starts at [main.tex](report/main.tex).
-- [Direct solver timing notes](notes/direct-solver-timing.md) contain the
-  five-rate Python comparison, completion counts, and findings.
-- [RK4 step refinement](notes/rk4-step-refinement.md) compares prediction
-  changes under step halving with the additional runtime.
+- [Benchmarks](benchmarks/README.md) indexes the report runs, solver checks,
+  and archived studies with their saved results and source.
+- [Project notes](#project-notes) indexes the methods, experiments, decisions, and writing guidance by topic.
 
 ## Bayesian optimization results
 
-- [Bayesian optimization method and current settings](notes/bayesian-optimization.md)
 - [Search over the full rate bounds](benchmarks/bo-progress/full-rate-bounds/README.md) — results using the professor's CSV.
-- [Archived synthetic recovery study](benchmarks/archived-synthetic-recovery/README.md) — generated datasets, scripts, and results; excluded from active work.
+- [Archived synthetic recovery study](benchmarks/archive/archived-synthetic-recovery/README.md) — generated datasets, scripts, and results; excluded from active work.
 
 The assignment-CSV comparison tests one Matérn BO configuration against
 continued Halton and independent uniform sampling. Earlier rankings of GP
 settings and acquisition functions used a fixed list of follow-up rates.
-[Full-bounds results](benchmarks/2026-11-17/bo-full-bounds/README.md) · [Which archived conclusions change](benchmarks/archived-fixed-pool-4096/README.md#which-conclusions-change)
+[Full-bounds results](benchmarks/archive/2026-11-17/bo-full-bounds/README.md) · [Which archived conclusions change](benchmarks/archive/archived-fixed-pool-4096/README.md#which-conclusions-change)
 
-## Parameter fitting notes
+## Project notes
 
-- [What the Lotka–Volterra fitting results imply](notes/fitting-implications.md)
-- [Interpreting fit error](notes/fit-quality.md)
-- [Lower bounds on the Lotka–Volterra fit](notes/sse-lower-bounds.md)
-- [Diagnosing orbit shape and timing](notes/trajectory-diagnostics.md)
+### Bayesian optimization and study decisions
+
+- [Decision ledger](notes/decision-ledger.md) records which study settings were agreed, which were superseded, and which decisions remain open.
+- [Bayesian optimization method](notes/bayesian-optimization.md) describes the GP, acquisition rules, sequential search, and settings used in individual studies.
+- [Sampling and acquisition](notes/sampling-and-acquisition.md) explains how Halton points map to physical rates and how those rates enter the GP and acquisition search.
+- [BO implementation review checklist](notes/bo-implementation-review-checklist.md) covers how to trace a proposal through the code, check a comparison, and classify findings by evidence and impact.
+- [November 30 BO implementation review](notes/2026-11-30-bo-implementation-review.md) records ten findings about timing, reporting, restart, and numerical validity, with evidence and their implications for the audited results.
+
+### Model and rate coordinates
+
+- [Lotka–Volterra objective](notes/lotka-volterra-objective.md) defines the population equations, parameter bounds, and loss calculation, and explains how trajectories are evaluated. A [PDF of the model and objective](notes/lotka-volterra-objective.pdf) is also available.
+- [Alternative rate coordinates](notes/lotka-volterra-reparameterizations.md) derives coordinates for orbit shape and speed and explains how the observation times can make different rates indistinguishable.
+
+### Parameter fitting notes
+
+- [What the fitting results imply](notes/fitting-implications.md) relates the best checked fit to the lower bound and explains what the observations establish about the rates.
+- [Interpreting fit error](notes/fit-quality.md) compares the checked fit with constant population predictions and breaks down the remaining error by species and observation.
+- [Lower bounds on fit error](notes/sse-lower-bounds.md) derives a minimum possible sum of squared errors over the allowed rates and compares it with an attained fit.
+- [Diagnosing orbit shape and timing](notes/trajectory-diagnostics.md) distinguishes a mismatch in the shape of a trajectory from a mismatch in its position at an observation time.
+
+### Solver accuracy and runtime
+
+- [Log-state solver qualification](benchmarks/2026-11-30/folded-rk4-log-states/README.md) compares the folded RK4 evaluator with the earlier physical-state results on saved rates and records the state convention for future integrations.
+
+- [Solver benchmarks](notes/solver-benchmark-notes.md) collects the MATLAB and Python solver comparisons, their numerical settings, and reproduction commands.
+- [Direct solver timings](notes/direct-solver-timing.md) compares Numba and SciPy solvers at five rate vectors, with runtimes, completion counts, and timeouts.
+- [RK4 step refinement](notes/rk4-step-refinement.md) shows how halving the direct integrator’s step size changed population predictions and runtime.
+- [ODE solver accuracy investigation](notes/ode-solver-accuracy-investigation.md) examines phase drift and amplitude changes over long integrations and records the checks used to diagnose them.
+
+### Writing and project operations
+
+- [Report-writing guide](notes/report-writing.md) gives examples for explaining calculations, documenting design choices, organizing comparisons, and reviewing the report.
+- [Questions for the professor](notes/professor-email-draft.md) collects questions about fit versus rate recovery, observation timing, solver settings, and possible noise.
+- [Email drafting retrospective](notes/email-drafting-retrospective.md) records what caused repeated revisions and how to preserve agreed wording when editing correspondence.
+- [Workstation experiment storage](notes/workstation-experiment-storage.md) documents the directory layout for remote studies and where earlier experiment files were moved.
 
 ## Schedule
 
