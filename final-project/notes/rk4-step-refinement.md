@@ -146,12 +146,12 @@ differences from changes in oscillation amplitude.
 **RK4 step-halving changes.** Maximum changes in prey and predator predictions
 at the 27 observation times, shown separately for the five seed-612 cases.
 
-![RK4 step-halving changes](/Users/acozma/GitHub/CSDS611-AdvDataScience1/final-project/benchmarks/2026-11-19/rk4-step-refinement/figures/01-rk4-step-changes--five-cases--v01.png)
+![RK4 step-halving changes](/Users/acozma/GitHub/CSDS611-AdvDataScience1/final-project/benchmarks/archive/2026-11-19/rk4-step-refinement/figures/01-rk4-step-changes--five-cases--v01.png)
 
 **RK4 runtime and prediction change.** For each halving, time is the finer
 objective call and change is the larger of the two population changes.
 
-![RK4 runtime and prediction change](/Users/acozma/GitHub/CSDS611-AdvDataScience1/final-project/benchmarks/2026-11-19/rk4-step-refinement/figures/02-rk4-runtime-change--five-cases--v01.png)
+![RK4 runtime and prediction change](/Users/acozma/GitHub/CSDS611-AdvDataScience1/final-project/benchmarks/archive/2026-11-19/rk4-step-refinement/figures/02-rk4-runtime-change--five-cases--v01.png)
 
 ### Historical conclusion — next-step plan superseded
 
@@ -218,15 +218,15 @@ The comparison arithmetic is valid, but the increasing adjacent-step changes
 cannot show that finer steps are less accurate. No new solver setting was
 adopted and no further full-interval run was launched.
 
-- [Short-check results and independent invariant recomputation](../benchmarks/2026-11-19/rk4-step-refinement/audit.json)
+- [Short-check results and independent invariant recomputation](../benchmarks/archive/2026-11-19/rk4-step-refinement/audit.json)
 - [Numerical stability and the distinction between fixed-interval convergence and long-time behavior](https://fncbook.com/julia/absstab-diffusion/)
 
 ## Reproduction and evidence
 
-- [Run, resume, and plotting instructions](../benchmarks/2026-11-19/rk4-step-refinement/README.md)
-- [Exact inputs and source/runtime identity](../benchmarks/2026-11-19/rk4-step-refinement/manifest.json)
-- [New calls and predictions](../benchmarks/2026-11-19/rk4-step-refinement/calls.jsonl)
-- [Combined analysis](../benchmarks/2026-11-19/rk4-step-refinement/analysis.json)
+- [Run, resume, and plotting instructions](../benchmarks/archive/2026-11-19/rk4-step-refinement/README.md)
+- [Exact inputs and source/runtime identity](../benchmarks/archive/2026-11-19/rk4-step-refinement/manifest.json)
+- [New calls and predictions](../benchmarks/archive/2026-11-19/rk4-step-refinement/calls.jsonl)
+- [Combined analysis](../benchmarks/archive/2026-11-19/rk4-step-refinement/analysis.json)
 - [Decisions](decision-ledger.md)
 
 ## Later folded RK4 qualification — November 24

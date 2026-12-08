@@ -137,5 +137,5 @@ the earlier staged effort sweep is superseded. Initial objective queries and
 cheap acquisition trial locations remain separate counts.
 
 The [decision ledger](decision-ledger.md) records the remaining choices.
-The [synthetic recovery study](../benchmarks/archived-synthetic-recovery/README.md)
+The [synthetic recovery study](../benchmarks/archive/archived-synthetic-recovery/README.md)
 and fixed-pool rankings remain archived.

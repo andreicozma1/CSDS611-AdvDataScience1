@@ -5,10 +5,10 @@ Rate estimation uses one declared population loss over the 27 paired times in
 species-scaled least squares, and log-population least squares remain report
 alternatives. The active runner currently scores raw SSE only. Numerical error
 against a checked trajectory is a separate quantity. The
-[synthetic recovery study](../benchmarks/archived-synthetic-recovery/README.md)
-and [fixed-pool studies](../benchmarks/archived-fixed-pool-4096/README.md)
+[synthetic recovery study](../benchmarks/archive/archived-synthetic-recovery/README.md)
+and [fixed-pool studies](../benchmarks/archive/archived-fixed-pool-4096/README.md)
 are archived and excluded from active implementation and main comparisons.
-The [historical fit searches](../benchmarks/archived-fit-searches/README.md)
+The [historical fit searches](../benchmarks/archive/archived-fit-searches/README.md)
 are also archived in place. Their checked 495.688 candidate remains a historical
 fit baseline; their optimizer results are not fresh comparisons using the
 current evaluator. Independent numerical verification remains available.
@@ -65,7 +65,7 @@ can rank candidates differently, and the 100-step orbit/phase run is deferred.
 
 The maintained runner now evaluates the screening quadrature in double
 precision across batches of physical rates and checkpoints the calculated
-features in chunks. A read-only replay of the [seed-612 checkpoint](../benchmarks/2026-11-30/bo-five-parameterizations-10k-seed612/RUN.md)
+features in chunks. A read-only replay of the [seed-612 checkpoint](../benchmarks/archive/2026-11-30/bo-five-parameterizations-10k-seed612/RUN.md)
 reproduced all eight original queries, all ten finalists and all 1,000
 retained candidates at each step. Across 80,000 distinct fresh rates,
 the maximum circular phase difference was 1.82e-10 cycles against the
@@ -91,8 +91,8 @@ candidate-count records describe their original frozen implementations; their
 two-method setup and its later additions. Its 50-candidate continued sequence
 and whole-pilot phase-failure policy were superseded by the accepted repair
 plan. For the newly authorized five-configuration 10k/10% run, use its
-[execution record](../benchmarks/2026-11-30/bo-five-parameterizations-10k-seed612/RUN.md)
-and [decision provenance](../benchmarks/2026-11-30/bo-five-parameterizations-10k-seed612/decision-reconciliation.md).
+[execution record](../benchmarks/archive/2026-11-30/bo-five-parameterizations-10k-seed612/RUN.md)
+and [decision provenance](../benchmarks/archive/2026-11-30/bo-five-parameterizations-10k-seed612/decision-reconciliation.md).
 The scoped GP preset does not close broader target/mean/kernel/acquisition
 comparisons.
 
@@ -100,7 +100,7 @@ comparisons.
 the user authorized implementation and the pilot with both BO methods and
 both sampling controls. Use the dedicated
 [`run_orbit_bo.py`](../code/python/run_orbit_bo.py) entry point and the
-[retained execution record](../benchmarks/2026-11-30/bo-rate-vs-orbit-phase-pilot/RUN.md).
+[retained execution record](../benchmarks/archive/2026-11-30/bo-rate-vs-orbit-phase-pilot/RUN.md).
 Present results before adding seeds or extending the budget. The separate
 differential-evolution baseline is not part of this pilot.
 
@@ -293,8 +293,8 @@ budget. One seed cannot establish across-seed variability.
 
 The authorized pilot completed all 450 logical attempts and 5,050 feature
 records without a numerical failure or timeout. See the
-[results](../benchmarks/2026-11-30/bo-rate-vs-orbit-phase-pilot/README.md) and
-[checkpoint audit](../benchmarks/2026-11-30/bo-rate-vs-orbit-phase-pilot/checkpoint-audit.json).
+[results](../benchmarks/archive/2026-11-30/bo-rate-vs-orbit-phase-pilot/README.md) and
+[checkpoint audit](../benchmarks/archive/2026-11-30/bo-rate-vs-orbit-phase-pilot/checkpoint-audit.json).
 Uniform random search had the lowest endpoint SSE in this seed; rate-input BO
 reached its best candidate earlier than continued Halton, which later matched
 it. No search beat the constant-mean total SSE, although rate-input BO improved
@@ -312,7 +312,7 @@ batch remain identical to those used by the log-rate GP.
 The addition completed 100 follow-ups for seed 612: best SSE 1047.519508,
 prey RMSE 3.269990 and predator RMSE 5.301338. Log-rate BO has slightly lower
 total SSE in this seed; linear-rate BO has better predator but worse prey
-RMSE. The [combined report](../benchmarks/2026-11-30/bo-rate-vs-orbit-phase-pilot/comparison-with-linear-rates/README.md)
+RMSE. The [combined report](../benchmarks/archive/2026-11-30/bo-rate-vs-orbit-phase-pilot/comparison-with-linear-rates/README.md)
 shows the three BO variants and both original sampling controls. The added
 arm reuses verified initialization and exact-input prediction cache entries,
 without importing other methods' training histories. Original runs were not
@@ -338,7 +338,7 @@ in larger batches, so candidate sets are not nested across counts after the
 first iteration. Each method evaluates one selected objective query per step,
 not 5,000 objective calls.
 
-The [count-comparison report](../benchmarks/2026-11-30/bo-rate-vs-orbit-phase-pilot/comparison-candidate-counts/README.md)
+The [count-comparison report](../benchmarks/archive/2026-11-30/bo-rate-vs-orbit-phase-pilot/comparison-candidate-counts/README.md)
 shows 50 versus 5,000 candidates. Endpoint SSE changed from 1047.519508 to
 1076.022632 for linear inputs and from 1038.778858 to 1026.416010 for log
 inputs. Both new runs completed all 100 attempts, and all 1,000,000 acquisition
@@ -349,14 +349,14 @@ unchanged, with source hashes retained.
 
 **Controlled count comparison.** The user subsequently required each
 5,000-trial set to contain the exact original 50 trials at every matching
-iteration. The [nested-run protocol](../benchmarks/2026-11-30/bo-rate-vs-orbit-phase-pilot/candidates-5000-nested/RUN.md)
+iteration. The [nested-run protocol](../benchmarks/archive/2026-11-30/bo-rate-vs-orbit-phase-pilot/candidates-5000-nested/RUN.md)
 preserves those original batches and adds 4,950 disjoint trials from the same
 Halton stream per step. Only the two 5,000-candidate arms are rerun; the
 initial data, fitted priors, solver and 100-follow-up budget are unchanged.
 Use this corrected comparison for assessing candidate count; keep the
 nonnested run above as historical evidence. Nesting controls trial generation,
 but each sequential BO run still uses its own observed data and posterior.
-The [corrected report](../benchmarks/2026-11-30/bo-rate-vs-orbit-phase-pilot/comparison-candidate-counts-nested/README.md)
+The [corrected report](../benchmarks/archive/2026-11-30/bo-rate-vs-orbit-phase-pilot/comparison-candidate-counts-nested/README.md)
 records completed 100-follow-up endpoints: linear-input SSE 1047.519508 →
 949.072858 and log-input SSE 1038.778858 → 1056.371169 for 50 → 5,000 trials.
 These mixed single-seed outcomes leave the general candidate-count choice open.
@@ -399,7 +399,7 @@ ODE experiments or result regeneration ran, and all earlier results remain.
 
 ## Acquisition-candidate cost benchmark — November 30
 
-The [MacBook benchmark report](../benchmarks/2026-11-30/acquisition-candidate-cost/README.md)
+The [MacBook benchmark report](../benchmarks/archive/2026-11-30/acquisition-candidate-cost/README.md)
 records computational cost for linear and log GP inputs at saved initial
 (50-observation) and late (150-observation) states. It used Matérn 5/2,
 log-SSE targets, raw-SSE EI, fixed initial mean/SD and covariance parameters,
@@ -503,9 +503,9 @@ MacBook workload. These conclusions cover only 50–150 training observations;
 longer BO histories need a separate cost assessment. Affordability alone does
 not establish improved fit quality or an optimal candidate count.
 
-The [run record](../benchmarks/2026-11-30/acquisition-candidate-cost/RUN.md),
-[stage measurements](../benchmarks/2026-11-30/acquisition-candidate-cost/stages.csv)
-and [verification record](../benchmarks/2026-11-30/acquisition-candidate-cost/audit.json)
+The [run record](../benchmarks/archive/2026-11-30/acquisition-candidate-cost/RUN.md),
+[stage measurements](../benchmarks/archive/2026-11-30/acquisition-candidate-cost/stages.csv)
+and [verification record](../benchmarks/archive/2026-11-30/acquisition-candidate-cost/audit.json)
 retain the protocol, CPU/wall-time breakdown, stage RSS peaks, source hashes,
 raw repetitions and replay instructions. Both figures are in the full report.
 
@@ -916,7 +916,7 @@ Evidence for log choices has distinct scopes. The latest
 [50-rate qualification](../benchmarks/2026-11-24/quadrature-rk4-fifty-halton/README.md)
 checks the numerical evaluator and records a wide positive SSE range; it does
 not compare BO policies. The earlier
-[held-out GP diagnostic](../benchmarks/2026-11-19/gp-target-and-acquisition-check/README.md)
+[held-out GP diagnostic](../benchmarks/archive/2026-11-19/gp-target-and-acquisition-check/README.md)
 improved typical prediction error and ranking with log targets, with mixed
 raw-SSE RMSE. Those scores used the older folded RK8 evaluator, not the current
 qualified RK4 candidate. Neither result proves superior BO outcomes or selects
@@ -1008,12 +1008,12 @@ numerical-accuracy evidence and its limitations with the reported comparisons.
 ## Where the loop lives
 
 [run_bo.py](../code/python/run_bo.py) is the active assignment runner.
-[surrogate.py](../code/python/surrogate.py) fits the GP;
-[continuous_bo.py](../code/python/continuous_bo.py) constructs and optimizes
-its acquisition. [sampling.py](../code/python/sampling.py) owns both Halton
+[surrogate.py](../code/python/lvfit/bo/surrogate.py) fits the GP;
+[acquisition.py](../code/python/lvfit/bo/acquisition.py) constructs and optimizes
+its acquisition. [sampling.py](../code/python/lvfit/bo/sampling.py) owns both Halton
 samplers and the coordinate maps.
 
-The earlier [700-query study](../benchmarks/2026-11-17/bo-full-bounds/README.md)
+The earlier [700-query study](../benchmarks/archive/2026-11-17/bo-full-bounds/README.md)
 is a saved comparison of one policy against controls. Its historical names,
 settings, scores, and query budgets remain unchanged.
 
@@ -1126,8 +1126,7 @@ predictions. The [November 24 qualification](../benchmarks/2026-11-24/quadrature
 tested the physical-state version on 50 initial rates. The November 30
 qualification below tests the log-state evaluator on saved initial and follow-up rates.
 
-The currently implemented runner still requires an explicit solver: direct
-`rk4` and `rk8` require `max_step`; `folded_rk8` requires `tolerance`.
+The runner requires an explicit solver. Direct `rk4` and `rk8` require `max_step`.
 `quadrature_rk4` requires a starting `max_step` and an explicit quadrature/
 refinement configuration. These options describe code availability. There is
 no automatic switch to another solver, coordinate system, or period provider.

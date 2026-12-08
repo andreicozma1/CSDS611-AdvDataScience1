@@ -23,7 +23,7 @@ The comparison shows that the shape alone can account for the observed
 population pairs much better than the timed candidates on that orbit.
 The nearest-point score measures distance to the curve. It is also influenced
 by which orbit was chosen. The timed score is the best found by the saved
-finite scan for that particular shape. [Saved orbit and phase scan](../benchmarks/2026-11-13/deeper-orbit-search/projection/shape-prey-box.json)
+finite scan for that particular shape. [Saved orbit and phase scan](../benchmarks/archive/2026-11-13/deeper-orbit-search/projection/shape-prey-box.json)
 
 ## Phase offsets for the three observation blocks
 
@@ -39,7 +39,7 @@ The original prediction uses the orbit at $t\bmod P$. For each block,
 the adjusted prediction uses $(t+\Delta)\bmod P$, where one offset $\Delta$
 minimizes the block’s SSE across both populations. The shift preserves the
 spacing between every pair of observations within the block.
-[Assignment data](../LV_data.csv) · [Checked fit and period](../benchmarks/2026-11-13/adaptive-phase-scan/branch-17-186.json)
+[Assignment data](../LV_data.csv) · [Checked fit and period](../benchmarks/archive/2026-11-13/adaptive-phase-scan/branch-17-186.json)
 
 The search scanned a full cycle at grids of 32,768 and 131,072 points and
 refined the detected minima. The two resolutions and the cross-check with a
@@ -65,5 +65,5 @@ Overall prey RMSE improved slightly and predator RMSE increased slightly.
 
 ## Archived synthetic diagnostic
 
-The [known-rate-ratio fits](../benchmarks/archived-synthetic-recovery/known-rate-ratios.md)
+The [known-rate-ratio fits](../benchmarks/archive/archived-synthetic-recovery/known-rate-ratios.md)
 are retained with the archived synthetic study, outside the assignment comparison.

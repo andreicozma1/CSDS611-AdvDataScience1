@@ -74,7 +74,7 @@ At this handoff, no long-call results were yet recorded. The producer writes
 incremental tables, `exit-code`, and `COMPLETE`; no attached agent monitor is
 retained after the handoff.
 
-See the [study README.md](../benchmarks/2026-11-20/scipy-defaults-five-halton/README.md)
+See the [study README.md](../benchmarks/archive/2026-11-20/scipy-defaults-five-halton/README.md)
 for reconnect and stop commands. `manifest.json`, `check.json`,
 `supervision.json`, and `startup-verified.json` are copied beside that local
 README for recovery. Predictions, running logs, and later outcomes remain on

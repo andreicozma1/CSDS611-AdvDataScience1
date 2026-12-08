@@ -73,14 +73,14 @@ The branch formulas give the possible predator populations at a given prey popul
 
 #### What the diagnostic script did
 
-The [archived script](benchmarks/2026-11-12/ode-solver-accuracy-investigation/period_check.py) uses the same branch travel-time idea as Shih’s Eq. 2.5. It uses log prey relative to equilibrium, \(u=\ln(x/x_*)\) with \(x_*=\theta_3/\theta_4\), and evaluates the two predator branches using Lambert \(W\). If \(u_-\) and \(u_+\) are the turning points, the script substitutes
+The [archived script](../benchmarks/archive/2026-11-12/ode-solver-accuracy-investigation/period_check.py) uses the same branch travel-time idea as Shih’s Eq. 2.5. It uses log prey relative to equilibrium, \(u=\ln(x/x_*)\) with \(x_*=\theta_3/\theta_4\), and evaluates the two predator branches using Lambert \(W\). If \(u_-\) and \(u_+\) are the turning points, the script substitutes
 
 \[
 u=\frac{u_-+u_+}{2}+\frac{u_+-u_-}{2}\sin\phi,
 \qquad -\frac{\pi}{2}\le\phi\le\frac{\pi}{2}.
 \]
 
-The cosine factor from this substitution cancels the endpoint behavior. The script then uses **Gauss–Legendre quadrature** on the transformed integral, where Shih uses **Gauss–Chebyshev quadrature** on a weighted form. For the benchmark rates and initial state, the 64- and 128-node runs at 55-digit working precision differed by about \(7.8\times10^{-51}\) and gave \(T\approx3.406293934576513\). [Saved period and predictions](benchmarks/2026-11-12/ode-solver-accuracy-investigation/period_result.json)
+The cosine factor from this substitution cancels the endpoint behavior. The script then uses **Gauss–Legendre quadrature** on the transformed integral, where Shih uses **Gauss–Chebyshev quadrature** on a weighted form. For the benchmark rates and initial state, the 64- and 128-node runs at 55-digit working precision differed by about \(7.8\times10^{-51}\) and gave \(T\approx3.406293934576513\). [Saved period and predictions](../benchmarks/archive/2026-11-12/ode-solver-accuracy-investigation/period_result.json)
 
 To get predictions, the script integrated one orbit from the benchmark initial state with DOP853. It used the high-precision period to reduce each CSV time \(t_i\) to \(t_i\bmod T\), then evaluated the one-orbit solution at those 27 phases. It cross-checked the orbit by halving DOP853’s maximum step from \(T/100\) to \(T/200\) and comparing with Radau at \(T/200\). DOP853 and Radau predictions differed by at most about \(1.2\times10^{-14}\) across both populations and all 27 phases.
 
@@ -88,9 +88,9 @@ To get predictions, the script integrated one orbit from the benchmark initial s
 
 At a CSV time \(t_i\), let \(N_i=\lfloor t_i/T\rfloor\) be the number of complete cycles. The time within the cycle is \(t_i-N_iT\). Changing the period by \(\Delta T\) shifts that time by \(-N_i\Delta T\) as long as the cycle count stays the same. At the last CSV time, \(t_i=2{,}960{,}000\), there are 868,979 complete cycles. A period error of \(10^{-12}\) time units would therefore shift the final phase by about \(8.7\times10^{-7}\) time units.
 
-The later benchmark verification recomputed the period with 64 nodes at 55 decimal digits and 96 nodes at 75 digits. The largest observed period difference across those runs and the original calculation was \(9.69\times10^{-51}\). Multiplying by 868,979 gives an implied phase shift of about \(8.42\times10^{-45}\) time units at the last CSV time. For this orbit, the conserved quantity confines the prey to \([1.7,2.6]\) and the predator to \([1.3,2.0]\). Substituting those ranges into the ODE gives \(|x'|,|y'|<1\), so the implied shift corresponds to less than \(9\times10^{-45}\) population units in either component. [Reference verification](benchmarks/2026-11-12/direct-ode-comparison-expanded-300s/diagnostic-reference/README.md)
+The later benchmark verification recomputed the period with 64 nodes at 55 decimal digits and 96 nodes at 75 digits. The largest observed period difference across those runs and the original calculation was \(9.69\times10^{-51}\). Multiplying by 868,979 gives an implied phase shift of about \(8.42\times10^{-45}\) time units at the last CSV time. For this orbit, the conserved quantity confines the prey to \([1.7,2.6]\) and the predator to \([1.3,2.0]\). Substituting those ranges into the ODE gives \(|x'|,|y'|<1\), so the implied shift corresponds to less than \(9\times10^{-45}\) population units in either component. [Reference verification](../benchmarks/archive/2026-11-12/direct-ode-comparison-expanded-300s/diagnostic-reference/README.md)
 
-The one-cycle DOP853 and Radau predictions differed by at most \(1.2\times10^{-14}\) population units at the 27 phases. The smallest errors in the main benchmark were \(1.65\times10^{-6}\) for prey and \(2.18\times10^{-6}\) for predator, both from Numba RK4 at \(h=1/1024\). Those errors are more than eight orders of magnitude larger than the observed one-cycle solver disagreement, and the change implied by period refinement is smaller still. The two checks measure empirical agreement, with the orbit solvers sharing the computed period. The benchmarked RK4 solves advance directly from zero through the last CSV time. [Scored benchmark](benchmarks/2026-11-12/direct-ode-comparison-expanded-300s/diagnostic-reference/scored-summary.json)
+The one-cycle DOP853 and Radau predictions differed by at most \(1.2\times10^{-14}\) population units at the 27 phases. The smallest errors in the main benchmark were \(1.65\times10^{-6}\) for prey and \(2.18\times10^{-6}\) for predator, both from Numba RK4 at \(h=1/1024\). Those errors are more than eight orders of magnitude larger than the observed one-cycle solver disagreement, and the change implied by period refinement is smaller still. The two checks measure empirical agreement, with the orbit solvers sharing the computed period. The benchmarked RK4 solves advance directly from zero through the last CSV time. [Scored benchmark](../benchmarks/archive/2026-11-12/direct-ode-comparison-expanded-300s/diagnostic-reference/scored-summary.json)
 
 Against that diagnostic reference, the saved full-interval RK4 predictions give:
 
@@ -156,11 +156,11 @@ The plot generator used at the time has only three marker shapes in its loop, so
 
 ### Saved scripts and evidence
 
-The [evidence bundle](benchmarks/2026-11-12/ode-solver-accuracy-investigation/README.md) preserves the four diagnostic scripts, three JSON result files, and two benchmark-input snapshots outside the code and Overleaf repositories.
+The [evidence bundle](../benchmarks/archive/2026-11-12/ode-solver-accuracy-investigation/README.md) preserves the four diagnostic scripts, three JSON result files, and two benchmark-input snapshots outside the code and Overleaf repositories.
 
-- [Period and reference predictions](benchmarks/2026-11-12/ode-solver-accuracy-investigation/period_result.json).
-- [Direct solver comparisons](benchmarks/2026-11-12/ode-solver-accuracy-investigation/direct_results.json).
-- [DOP853 maximum-step check](benchmarks/2026-11-12/ode-solver-accuracy-investigation/step_cap_result.json).
-- [File inventory and checksums](benchmarks/2026-11-12/ode-solver-accuracy-investigation/manifest.json).
+- [Period and reference predictions](../benchmarks/archive/2026-11-12/ode-solver-accuracy-investigation/period_result.json).
+- [Direct solver comparisons](../benchmarks/archive/2026-11-12/ode-solver-accuracy-investigation/direct_results.json).
+- [DOP853 maximum-step check](../benchmarks/archive/2026-11-12/ode-solver-accuracy-investigation/step_cap_result.json).
+- [File inventory and checksums](../benchmarks/archive/2026-11-12/ode-solver-accuracy-investigation/manifest.json).
 
 The bundle README records original paths, input dependencies, and missing terminal-only output. The scripts are preserved unchanged; their original hard-coded paths must be redirected in separate working copies before replay. The originals in `/tmp` were retained, and no experiments were rerun during archival.

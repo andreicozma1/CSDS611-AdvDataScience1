@@ -65,18 +65,18 @@ After the measured remaining cost reached 21–23 hours, the user selected
 finish linear/log physical-rate and linear/log A/B/R/W BO plus both controls.
 Keep seed 612, 50 shared initial evaluations, 100 follow-ups, 10,000 fresh
 candidates and 10% retention. The original checkpoint was interrupted safely;
-the [six-method continuation](../benchmarks/2026-11-30/bo-five-parameterizations-10k-seed612/four-bo-and-controls/RUN.md)
+the [six-method continuation](../benchmarks/archive/2026-11-30/bo-five-parameterizations-10k-seed612/four-bo-and-controls/RUN.md)
 reuses verified initial predictions and replays deterministic proposals in a
 separate checkpoint. This changes the completion scope, not the GP preset,
 numerical accuracy or acquisition settings. Orbit/phase is deferred, not failed.
 The continuation completed 100 attempts per method on November 30. The
-[results](../benchmarks/2026-11-30/bo-five-parameterizations-10k-seed612/four-bo-and-controls/REPORT.md)
+[results](../benchmarks/archive/2026-11-30/bo-five-parameterizations-10k-seed612/four-bo-and-controls/REPORT.md)
 record log equilibrium/speed BO at 848.32 SSE and linear-rate BO at 899.21.
 Linear equilibrium/speed had 34 numerically unresolved attempts without scores;
 all comparisons remain single-seed descriptions. No expansion was launched.
 
 Before any scientific evaluation began, the user requested reconciliation
-against the entire chat. The [decision audit](../benchmarks/2026-11-30/bo-five-parameterizations-10k-seed612/decision-reconciliation.md)
+against the entire chat. The [decision audit](../benchmarks/archive/2026-11-30/bo-five-parameterizations-10k-seed612/decision-reconciliation.md)
 verified the actual scoped pilot selections and the later accepted repair
 plan. Log-SSE target, fixed initial mean and Matérn 5/2 were selected in the
 November 30 blocking questions, not newly invented for this run. Per-step
@@ -91,7 +91,7 @@ configurations and both controls: seed 612, 50 shared initial queries and
 Use the existing Matérn 5/2/log-SSE/fixed-initial-mean-and-SD/raw-SSE-EI
 preset and qualified quadrature-period Numba RK4 profile. Save checkpoints
 and present results before any additional seeds or longer budget.
-The [execution record](../benchmarks/2026-11-30/bo-five-parameterizations-10k-seed612/RUN.md)
+The [execution record](../benchmarks/archive/2026-11-30/bo-five-parameterizations-10k-seed612/RUN.md)
 owns the frozen sources, launch command, cost estimate, recovery and outputs.
 The first complete follow-up is a launch checkpoint within the 100-query
 budget, followed by continuation with unchanged settings. The older
@@ -248,7 +248,7 @@ out of both GPs, and retain shared preprocessing and cache reuse in cost records
 Record checkpoints sufficient to resume the same batches and fixed prior.
 The implemented entry point is `code/python/run_orbit_bo.py`; the retained
 launch snapshot and recovery commands are in the
-[pilot execution record](../benchmarks/2026-11-30/bo-rate-vs-orbit-phase-pilot/RUN.md).
+[pilot execution record](../benchmarks/archive/2026-11-30/bo-rate-vs-orbit-phase-pilot/RUN.md).
 The first real-data path completed 50 initial and four follow-up attempts;
 stored predictions reproduced SSE/RMSE and both selections maximized recorded
 EI on the common batch. The checkpoint was resumed without initial retuning.
@@ -264,7 +264,7 @@ Endpoint SSE: uniform random 1022.522774, rate-input BO and continued Halton
 at follow-up 2; Halton reached the same candidate at 54. All endpoints exceed
 the constant-mean SSE of 907.382781, although rate-input BO and Halton improve
 prey RMSE while worsening predator RMSE relative to that reference.
-The [saved report](../benchmarks/2026-11-30/bo-rate-vs-orbit-phase-pilot/README.md)
+The [saved report](../benchmarks/archive/2026-11-30/bo-rate-vs-orbit-phase-pilot/README.md)
 contains plots, rates, species metrics, and the fitted-prior details. The
 checkpoint audit confirmed source hashes, physical sampling, fixed priors,
 training-data isolation, acquisition selection, stored predictions and scores.
@@ -300,9 +300,9 @@ The new arm completed **100/100 follow-ups**, with no failures/timeouts:
 random search remains the lowest tested endpoint at **1022.522774**. These
 single-seed outcomes do not establish a general input-transform preference.
 
-The [linear-arm record](../benchmarks/2026-11-30/bo-rate-vs-orbit-phase-pilot/linear-rate-bo/RUN.md)
+The [linear-arm record](../benchmarks/archive/2026-11-30/bo-rate-vs-orbit-phase-pilot/linear-rate-bo/RUN.md)
 contains its checkpoint and replay commands. The
-[combined report](../benchmarks/2026-11-30/bo-rate-vs-orbit-phase-pilot/comparison-with-linear-rates/README.md)
+[combined report](../benchmarks/archive/2026-11-30/bo-rate-vs-orbit-phase-pilot/comparison-with-linear-rates/README.md)
 includes all five methods in the total-SSE, species-error, and rate-trace
 figures. Original results and snapshots remain unchanged. No extra seed or
 budget extension ran. The combined renderer requires a separate destination
@@ -347,9 +347,9 @@ report. Uniform random retained the lowest tested endpoint, 1022.522774.
 These results do not select a general candidate-count default; the CLI default
 remains 50. No extra seeds or longer objective-query budget were launched.
 
-The [run record](../benchmarks/2026-11-30/bo-rate-vs-orbit-phase-pilot/candidates-5000/RUN.md)
+The [run record](../benchmarks/archive/2026-11-30/bo-rate-vs-orbit-phase-pilot/candidates-5000/RUN.md)
 contains source snapshots, checkpoints and replay commands. The
-[count-comparison report](../benchmarks/2026-11-30/bo-rate-vs-orbit-phase-pilot/comparison-candidate-counts/README.md)
+[count-comparison report](../benchmarks/archive/2026-11-30/bo-rate-vs-orbit-phase-pilot/comparison-candidate-counts/README.md)
 includes both input representations at both candidate counts and the existing
 sampling controls. Original runs and reports remain unchanged.
 
@@ -373,7 +373,7 @@ identical posterior, not a better measured SSE across diverging BO histories.
 No same-posterior diagnostic, new seed, or query-budget extension is added.
 The CLI candidate-count default remains 50.
 
-The [nested run](../benchmarks/2026-11-30/bo-rate-vs-orbit-phase-pilot/candidates-5000-nested/RUN.md)
+The [nested run](../benchmarks/archive/2026-11-30/bo-rate-vs-orbit-phase-pilot/candidates-5000-nested/RUN.md)
 and its separate `comparison-candidate-counts-nested/` report own the
 corrected evidence. The earlier nonnested data and reports are preserved.
 
@@ -587,9 +587,9 @@ coordinates. The 50-rate qualification and reproduction of the historical
 candidate support that evaluator, not efficacy or full-box qualification of
 the new optimizer. A folded RK4/RK8 comparison was not selected.
 
-The implemented entry point is
-[`fit_orbit_phase.py`](../code/python/fit_orbit_phase.py), documented in the
-[code README](../code/README.md#unified-orbitphase-baseline-search).
+The implementation is archived in
+[`fit_orbit_phase.py`](../benchmarks/2026-11-30/consistent-log-state-500-seed612/code-snapshot/python/fit_orbit_phase.py), documented in the
+[archive notes](../code/archive/retired-tools/README.md#orbitphase-search).
 Its three log rate ratios and fractional timing reconstruct an in-bounds
 physical rate vector before scoring at the actual CSV times. Integer-cycle
 aliases do not establish unique rate recovery. Quadrature used to construct
@@ -901,7 +901,7 @@ launches no experiments. Future update-policy choices require discussion.
 
 - Preserve historical search and quadrature-period RK8 sources, tests, and
   replay dependencies in the [code archive](../code/archive/historical_evaluators/README.md).
-- Keep independent candidate checks active in `code/python/fit_verification.py`,
+- Keep independent candidate checks active in `code/python/lvfit/numerics/fit_checks.py`,
   extracted without changing their numerical calculations.
 - Record unresolved accuracy separately from numerical failure, timeout, and
   interruption; unsuccessful attempts receive no SSE and are not repeated.
@@ -1187,7 +1187,7 @@ below remain historical evidence, not instructions to restore those choices.
 | Choice | Decision |
 | --- | --- |
 | Immediate priority | Work on the required Step 1 and Step 2 deliverables using the professor's CSV. The synthetic-data study is archived. |
-| Synthetic recovery archive | Keep scripts, generated datasets, results, notes, and figure links together in the [synthetic archive](../benchmarks/archived-synthetic-recovery/README.md), outside active BO maintenance and main comparisons. The local launchd collector was unloaded and its SSH wait stopped; workstation computations were not changed or inspected. |
+| Synthetic recovery archive | Keep scripts, generated datasets, results, notes, and figure links together in the [synthetic archive](../benchmarks/archive/archived-synthetic-recovery/README.md), outside active BO maintenance and main comparisons. The local launchd collector was unloaded and its SSH wait stopped; workstation computations were not changed or inspected. |
 | Report | Keep the component method sections, followed by Experimental Setup and Optimization Results, with an unnumbered introduction and paragraph headings and an appendix for numerical comparisons. |
 | Population objective — reopened | Raw, species-scaled, and log-population losses remain open in the report; current code and historical scores use raw SSE. |
 | GP prior parameters — closed | Initial constant mean (when used), length scales, and amplitude remain fixed together; current general/paired formats 9/4 restore the same prior on resume. |
@@ -1202,18 +1202,18 @@ below remain historical evidence, not instructions to restore those choices.
 | Acquisition search — current November 30 | No local refinement. Both runners default to 10,000 fresh per-step Halton candidates, plus up to 10% retained; maximum fresh count 25,000. Counts are not established optima. |
 | Acquisition-effort sweep — superseded | Replace the staged sample-count/local-refinement sweep with the samples-only policy; preserve its earlier plan below. This decision launches no experiments. |
 | Archived work | The 4,096-candidate fixed-pool comparisons remain archived and do not support main rankings of continuous-search BO policies. |
-| Historical fit-search archive — November 24 | Archive the four [earlier fit-search campaigns](../benchmarks/archived-fit-searches/README.md) in place, preserving code, numerical results, settings, plots, and provenance. Retain the checked 495.688 candidate as a historical baseline and keep independent verification available. Fresh replacement comparisons remain pending; this cleanup does not launch them or choose solver defaults. |
+| Historical fit-search archive — November 24 | Archive the four [earlier fit-search campaigns](../benchmarks/archive/archived-fit-searches/README.md) in place, preserving code, numerical results, settings, plots, and provenance. Retain the checked 495.688 candidate as a historical baseline and keep independent verification available. Fresh replacement comparisons remain pending; this cleanup does not launch them or choose solver defaults. |
 | Direct-solver timings — historical | [Five-rate results](direct-solver-timing.md); direct integration only, not a current BO solver selection. |
 | Earlier forward solver — superseded November 24 | Direct RK4 at `h=1/256` was provisional; the selected candidate above replaces that next-step plan. |
 | Earlier direct refinement — completed | [Five-case refinement](rk4-step-refinement.md) checked steps through `1/2048`; retain the results as diagnostic evidence. |
 | Refinement figure inclusion | Include a step size only when all five rate vectors complete with finite positive predictions; compare adjacent halvings only when both levels qualify. Retain failed records outside the figures and keep `1/64` excluded. No numerical accuracy cutoff or final step size is selected. |
-| Local uncapped SciPy comparison | Stopped at the user's request on 2026-11-20: four completed calls remain saved, and the third RK45 call was interrupted without predictions. The uncapped local campaign is superseded by the fresh workstation comparison below. These are numerical baselines, not checked accuracy references. See the [local record](../benchmarks/2026-11-19/scipy-defaults-five-halton-no-limit/README.md). |
-| Fresh workstation SciPy comparison | Run RK45 and LSODA through `solve_ivp` at `rtol=1e-3`, `atol=1e-6`, on all five identical seed-612 vectors and 27 CSV times on com2044. The user selected one worker and 30 minutes per solver call, ten fresh calls total; record numerical failures and timeouts separately without automatic limit increases. See the [study README](../benchmarks/2026-11-20/scipy-defaults-five-halton/README.md). |
+| Local uncapped SciPy comparison | Stopped at the user's request on 2026-11-20: four completed calls remain saved, and the third RK45 call was interrupted without predictions. The uncapped local campaign is superseded by the fresh workstation comparison below. These are numerical baselines, not checked accuracy references. See the [local record](../benchmarks/archive/2026-11-19/scipy-defaults-five-halton-no-limit/README.md). |
+| Fresh workstation SciPy comparison | Run RK45 and LSODA through `solve_ivp` at `rtol=1e-3`, `atol=1e-6`, on all five identical seed-612 vectors and 27 CSV times on com2044. The user selected one worker and 30 minutes per solver call, ten fresh calls total; record numerical failures and timeouts separately without automatic limit increases. See the [study README](../benchmarks/archive/2026-11-20/scipy-defaults-five-halton/README.md). |
 | Workstation execution and handoff | The user selected detached tmux with return after verified startup. The fresh SciPy producer runs in `csds611-scipy-defaults-halton5`, independently of SSH; it owns incremental checkpoints, tables, exit status, and completion. No attached agent monitor is retained after handoff. The source and startup receipts are in the study record. |
 | Workstation experiment hierarchy | Use `codex-experiments/<project>/YYYY-MM-DD/<study>/`; subproject levels are optional. The user approved stopping the archived synthetic campaign and comparison watcher to migrate all old `runs/` folders. The sole com2044 study moved and was verified; com2048 had no old run tree. See [workstation-experiment-storage.md](workstation-experiment-storage.md). |
 | Raw-versus-log GP comparison | From the same 50 seed-612 initial points, compare separate 50-follow-up BO chains with raw/log SSE targets. Hold coordinates, kernel, centering/scaling and raw-SSE EI fixed. Use the current shared 10,000-fresh/10%-retained policy, with no local refinement or candidate-count ablation. This comparison is not launched by the repair. |
 | Questions | Ask for decisions with blocking structured input. An unanswered or dismissed question does not authorize dependent work. |
-| Original timing host | The completed 300-second five-rate pilot ran on this MacBook with one solver process at a time. The newly authorized 30-minute default-SciPy comparison uses com2044 and fresh records; do not combine their timings as one host population. See the [original record](../benchmarks/2026-11-19/direct-solvers-five-halton/README.md). |
+| Original timing host | The completed 300-second five-rate pilot ran on this MacBook with one solver process at a time. The newly authorized 30-minute default-SciPy comparison uses com2044 and fresh records; do not combine their timings as one host population. See the [original record](../benchmarks/archive/2026-11-19/direct-solvers-five-halton/README.md). |
 | Reuse solver outputs | Preserve predictions, inputs, settings, source/runtime identity, timings, and failures. Reuse exact matching predictions; recompute SSE when observations change. Label reused wall times historical and keep fresh timing separate from cache access. |
 | Direct-solver benchmark storage | Keep its dated JSONL/manifest/source bundle and exact-match prediction lookup. This applies to the five-rate timing campaign; BO uses its own per-run SQLite checkpoint. |
 | Progress tables | Finish the retained settings at one rate before moving to the next. Post a cumulative table after each complete rate. Show mean ± sample SD followed by separate completed, failed, and timeout columns. Name maximum step `h` for custom methods and explicit `rtol`/`atol` for SciPy; omit min, max, and total from presentation tables. |
@@ -1256,7 +1256,7 @@ launch experiments or alter the report. Verification: 53 unit/integration tests 
 The five-rate comparison is complete: 40 retained calls yielded 26 completed
 solves, two failures, and 12 timeouts. The raw record also retains 12 excluded
 historical outcomes. See the [timing notes](direct-solver-timing.md) and
-[run record](../benchmarks/2026-11-19/direct-solvers-five-halton/README.md)
+[run record](../benchmarks/archive/2026-11-19/direct-solvers-five-halton/README.md)
 for settings, interruptions, source bindings, and recovery checks.
 
 Do not add rates or launch BO before the next decision. The cached RK4
@@ -1282,4 +1282,4 @@ New experiments are on hold. These are dependencies, not execution requests.
 - [BO loop and component definitions](bayesian-optimization.md)
 - [Step 2 handout](../project_step_2.pdf)
 - [Existing continuous-search study](../benchmarks/bo-progress/full-rate-bounds/README.md)
-- [Archived fixed-pool results](../benchmarks/archived-fixed-pool-4096/README.md)
+- [Archived fixed-pool results](../benchmarks/archive/archived-fixed-pool-4096/README.md)

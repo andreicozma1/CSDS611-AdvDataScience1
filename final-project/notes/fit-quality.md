@@ -7,7 +7,7 @@ misses still account for most of the total error.
 
 ## Historical checked fit
 
-The [earlier search campaigns](../benchmarks/archived-fit-searches/README.md)
+The [earlier search campaigns](../benchmarks/archive/archived-fit-searches/README.md)
 are archived in place. Their checked candidate remains useful for comparing
 fit quality, but its score is not a fresh result from the current BO workflow
 or evidence of a global minimum. Replacement search comparisons are pending.
@@ -18,7 +18,7 @@ Their checked raw SSE is **495.687667856964**, prey RMSE is **2.447581573**,
 and predator RMSE is **3.516837636**. Both RMSEs use the same candidate and
 27 residuals per species. The score compares model predictions with the
 original assignment CSV, not with a synthetic reference dataset.
-[Saved rates, predictions, period, and checks](../benchmarks/2026-11-13/adaptive-phase-scan/summary.json)
+[Saved rates, predictions, period, and checks](../benchmarks/archive/2026-11-13/adaptive-phase-scan/summary.json)
 
 ## SSE and RMSE
 
@@ -61,7 +61,7 @@ constants.
 The separate-means baseline measures how much a fit improves on the best
 constant predictions for these observations. A constant model trajectory that
 starts at time zero is fixed at the given initial populations. It is attainable
-with in-bounds rates $(1.35,1,2.11,1)$. [Data](../LV_data.csv) · [Model and rate bounds](../lotka-volterra-objective.md#1-set-up-the-problem-and-the-loss)
+with in-bounds rates $(1.35,1,2.11,1)$. [Data](../LV_data.csv) · [Model and rate bounds](lotka-volterra-objective.md#1-set-up-the-problem-and-the-loss)
 
 ## What the scores mean on the instructor’s CSV
 
@@ -75,7 +75,7 @@ For the checked fit, prey RMSE falls from **2.87 to 2.45** and predator RMSE
 from **5.04 to 3.52**, relative to the separate means. Roughly **71%** of the
 fit’s total SSE comes from five of the 27 timestamps. At $t=730{,}000$, for
 example, observed prey was **9.02** and the predicted value was effectively
-zero. [Saved fit and predictions](../benchmarks/2026-11-13/adaptive-phase-scan/summary.json)
+zero. [Saved fit and predictions](../benchmarks/archive/2026-11-13/adaptive-phase-scan/summary.json)
 
 ## Comparing results across rates and datasets
 
@@ -84,7 +84,7 @@ zero. [Saved fit and predictions](../benchmarks/2026-11-13/adaptive-phase-scan/s
 - **Changing the generating rates** in a synthetic experiment changes the
   observations and their spread. Using the same period-folded RK8 solver, the
   constant baseline SSE was about **8,211** for the lower-bound rate vector
-  and **152,930** for the interior draw. [Lower-bound case](../benchmarks/archived-synthetic-recovery/blind-solver-recovery/tolerance-study/data/lower-rk8-folded.csv) · [Interior case](../benchmarks/archived-synthetic-recovery/blind-solver-recovery/tolerance-study/data/draw-rk8-folded.csv)
+  and **152,930** for the interior draw. [Lower-bound case](../benchmarks/archive/archived-synthetic-recovery/blind-solver-recovery/tolerance-study/data/lower-rk8-folded.csv) · [Interior case](../benchmarks/archive/archived-synthetic-recovery/blind-solver-recovery/tolerance-study/data/draw-rk8-folded.csv)
 - **Changing the units or number of observations** also changes raw SSE.
   RMSE accounts for the number of residuals and still depends on the
   population scale. For comparisons across CSVs, report each species’ RMSE

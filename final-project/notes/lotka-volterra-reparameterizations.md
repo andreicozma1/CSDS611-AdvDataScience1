@@ -286,7 +286,7 @@ controls need explicit labels and a separate reason for inclusion.
 
 - **Mathematical:** common time rescaling, the invertible coordinate formulas,
   and the grid-based alias identity follow from the model and timestamps.
-- **Implemented:** [fit_orbit_phase.py](../code/python/fit_orbit_phase.py) uses
+- **Archived implementation:** [fit_orbit_phase.py](../benchmarks/2026-11-30/consistent-log-state-500-seed612/code-snapshot/python/fit_orbit_phase.py) uses
   rate-4 log ratios, fractional timing, and one differential-evolution loop.
   It reconstructs bounded physical rates and obtains raw SSE from the existing
   quadrature-period Numba RK4 evaluator at the actual CSV times.

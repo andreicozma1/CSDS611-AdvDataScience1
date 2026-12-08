@@ -143,12 +143,12 @@ all saved successful predictions, SSE, and species RMSE values.
 The run used Python 3.12.12, NumPy 2.3.5, SciPy 1.17.0, and Numba 0.62.1 on an
 ARM64 MacBook. Exact settings, versions, rates, and times are in the manifest.
 
-- [Run instructions and scope change](../benchmarks/2026-11-19/direct-solvers-five-halton/README.md)
-- [Individual calls and predictions](../benchmarks/2026-11-19/direct-solvers-five-halton/calls.jsonl)
-- [Machine-readable summary](../benchmarks/2026-11-19/direct-solvers-five-halton/summary.csv)
-- [Manifest](../benchmarks/2026-11-19/direct-solvers-five-halton/manifest.json) and [approved amendment](../benchmarks/2026-11-19/direct-solvers-five-halton/amendment.json)
-- [Independent reviews and numerical diagnostic](../benchmarks/2026-11-19/direct-solvers-five-halton/review.md)
-- [Read-only prediction lookup](../code/python/solver_results.py)
+- [Run instructions and scope change](../benchmarks/archive/2026-11-19/direct-solvers-five-halton/README.md)
+- [Individual calls and predictions](../benchmarks/archive/2026-11-19/direct-solvers-five-halton/calls.jsonl)
+- [Machine-readable summary](../benchmarks/archive/2026-11-19/direct-solvers-five-halton/summary.csv)
+- [Manifest](../benchmarks/archive/2026-11-19/direct-solvers-five-halton/manifest.json) and [approved amendment](../benchmarks/archive/2026-11-19/direct-solvers-five-halton/amendment.json)
+- [Independent reviews and numerical diagnostic](../benchmarks/archive/2026-11-19/direct-solvers-five-halton/review.md)
+- [Archived read-only prediction lookup](../benchmarks/2026-11-30/consistent-log-state-500-seed612/code-snapshot/python/solver_results.py)
 - [Decision ledger](decision-ledger.md)
 
 Saved predictions can be reused for an exact matching solver request and
@@ -174,8 +174,8 @@ default solve does not make its predictions a checked accuracy reference.
 
 The user stopped this comparison on 2026-11-20 with four completed calls
 preserved; the third RK45 call was interrupted without predictions. Its
-[run record and cumulative tables](../benchmarks/2026-11-19/scipy-defaults-five-halton-no-limit/README.md)
+[run record and cumulative tables](../benchmarks/archive/2026-11-19/scipy-defaults-five-halton-no-limit/README.md)
 retain the original settings and outcomes. The authorized fresh com2044
 comparison uses the same five vectors and methods with 30 minutes per call;
-see its [README.md](../benchmarks/2026-11-20/scipy-defaults-five-halton/README.md)
+see its [README.md](../benchmarks/archive/2026-11-20/scipy-defaults-five-halton/README.md)
 and [workstation storage note](workstation-experiment-storage.md).

@@ -5,7 +5,7 @@ Lotka–Volterra model is **249.53 SSE** over the full assignment rate box.
 The best checked fit has an SSE of **495.69**, giving a gap of **246.16 SSE**
 between the lower bound and the observed fit. Any rate vector must score
 at least the lower bound, while the checked fit shows an attainable score.
-[Checked fit](../benchmarks/2026-11-13/adaptive-phase-scan/README.md)
+[Checked fit](../benchmarks/archive/2026-11-13/adaptive-phase-scan/README.md)
 
 ## Model and objective
 
@@ -34,7 +34,7 @@ $n_j=0$. Enumerating all such fractions gives **25,412 intervals** covering
 $[0,1]$. The sample order is fixed inside each interval. At an endpoint, tied
 phases have identical predictions and satisfy the weak ordering from either
 side. The partition allows every fractional phase, which can include phases
-outside the range attainable within the assignment box. [Phase partition and exact arithmetic](../benchmarks/2026-11-13/phase-rate-bounds/README.md#global-lower-bound)
+outside the range attainable within the assignment box. [Phase partition and exact arithmetic](../benchmarks/archive/2026-11-13/phase-rate-bounds/README.md#global-lower-bound)
 
 ## Relaxing the trajectory constraints
 
@@ -54,7 +54,7 @@ On such an arc, a prey prediction at an intermediate time is at most the
 elapsed-time-weighted interpolation of two surrounding prey predictions.
 The allowable weights are bounded over the phase interval and rounded
 outward to preserve the inequality for every phase in the interval.
-[Derivation of the restrictions](../benchmarks/2026-11-13/shared-orbit-bounds/README.md#constraints)
+[Derivation of the restrictions](../benchmarks/archive/2026-11-13/shared-orbit-bounds/README.md#constraints)
 
 ### Certifying a bound within an interval
 
@@ -76,7 +76,7 @@ numerically, evaluates their certificate with integer arithmetic, and
 subtracts an allowance for rounding the observations to six decimal places.
 Each valid multiplier gives a bound even if the search stops early.
 The global bound is the minimum over turning-point assignments and phase
-intervals. [Integer evaluation of the certificate](../benchmarks/2026-11-13/shared-orbit-bounds/joint_timing.py)
+intervals. [Integer evaluation of the certificate](../benchmarks/archive/2026-11-13/shared-orbit-bounds/joint_timing.py)
 
 ## Removing the prey RMSE cap
 
@@ -93,7 +93,7 @@ $$
 
 The minimum of this expression across all 25,412 intervals is approximately
 **329.1899**. Therefore the lower bound for the full box is the smaller of
-the two case bounds, **247.960675934056**. [Saved subdivisions](../benchmarks/2026-11-13/shared-orbit-bounds/subdivision.json) · [Saved species-specific bounds](../benchmarks/2026-11-13/phase-rate-bounds/bound.json)
+the two case bounds, **247.960675934056**. [Saved subdivisions](../benchmarks/archive/2026-11-13/shared-orbit-bounds/subdivision.json) · [Saved species-specific bounds](../benchmarks/archive/2026-11-13/phase-rate-bounds/bound.json)
 
 ## Tightening the bound to 249.53
 
@@ -118,4 +118,4 @@ enclosures of the full trajectories and periods left **664 of 721 rate regions**
 at the previous floor. In one such region the period enclosure spanned about
 **13.4 to 209.9** time units, so it allowed every fractional sampling phase.
 Tighter bounds on the orbit shape and its feasible speed would constrain which
-predicted values can occur together. [Trajectory and period enclosures](../benchmarks/2026-11-13/trajectory-period-bounds/README.md) · [Saved rate-region results](../benchmarks/2026-11-13/trajectory-period-bounds/results.json)
+predicted values can occur together. [Trajectory and period enclosures](../benchmarks/archive/2026-11-13/trajectory-period-bounds/README.md) · [Saved rate-region results](../benchmarks/archive/2026-11-13/trajectory-period-bounds/results.json)

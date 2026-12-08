@@ -27,7 +27,7 @@ fit. [Fit quality](fit-quality.md) · [Lower-bound calculation](sse-lower-bounds
   RK8 datasets. In the interior-draw case, different rates produced nearly
   identical sampled populations because the fitted trajectory completed
   1,885 fewer whole cycles per 5,000 time units and every observation time
-  was a multiple of 5,000. [Known-ratio fits and sampling aliasing](../benchmarks/archived-synthetic-recovery/known-rate-ratios.md#fitting-synthetic-data-with-known-rate-ratios)
+  was a multiple of 5,000. [Known-ratio fits and sampling aliasing](../benchmarks/archive/archived-synthetic-recovery/known-rate-ratios.md#fitting-synthetic-data-with-known-rate-ratios)
 
 ## What MATLAB may explain
 
@@ -42,8 +42,8 @@ can change the fitting target. The instructor’s exact generation setup is
 unknown, so the fraction of the assignment CSV’s mismatch attributable to the
 solver remains open. [MATLAB tolerance options](https://www.mathworks.com/help/matlab/ref/odeset.html)
 · [MATLAB time-span behavior](https://www.mathworks.com/help/matlab/ref/ode45.html)
-· [Generator errors](../benchmarks/archived-synthetic-recovery/blind-solver-recovery/tolerance-study/generator.csv)
-· [Matched replay records](../benchmarks/archived-synthetic-recovery/blind-solver-recovery/tolerance-study/matched-results-v2/datasets.json)
+· [Generator errors](../benchmarks/archive/archived-synthetic-recovery/blind-solver-recovery/tolerance-study/generator.csv)
+· [Matched replay records](../benchmarks/archive/archived-synthetic-recovery/blind-solver-recovery/tolerance-study/matched-results-v2/datasets.json)
 
 ## Priorities for the assignment and further tests
 
@@ -52,7 +52,7 @@ solver remains open. [MATLAB tolerance options](https://www.mathworks.com/help/m
    checked trajectory gave **495.69**. Verify the solver at representative
    in-bounds rates and rescore finalists with one checked evaluator. For
    Step 1, time one complete Runge–Kutta objective evaluation, including
-   the calculation of SSE. [Solver comparison](../benchmarks/2026-11-17/objective-comparison/README.md)
+   the calculation of SSE. [Solver comparison](../benchmarks/archive/2026-11-17/objective-comparison/README.md)
    · [Step 1 handout](../project_step_1.pdf)
 2. **Compare a blind shape-and-phase search with the existing optimizers.**
    Estimate the orbit shape from the paired populations, scan for a common
@@ -60,5 +60,5 @@ solver remains open. [MATLAB tolerance options](https://www.mathworks.com/help/m
    assignment bounds. Count the cost of the phase scan when comparing
    methods. Report total SSE, both species’ RMSEs, and any alternative rate
    vectors that give equivalent predictions.
-The [synthetic recovery study](../benchmarks/archived-synthetic-recovery/README.md)
+The [synthetic recovery study](../benchmarks/archive/archived-synthetic-recovery/README.md)
 is archived; its proposed follow-ups are outside the current assignment work.

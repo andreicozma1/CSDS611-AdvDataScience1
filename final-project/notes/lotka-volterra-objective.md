@@ -15,11 +15,11 @@ Adding up the squared differences gives us one score for comparing candidates.
 ## Current numerical strategy
 
 The solver computes population predictions independently of the loss definition.
-The current objective wrapper scores raw SSE. The report also considers
-species-scaled and log-population least squares; adopting either remains a
-separate decision and implementation task. Preserve existing scores as raw SSE
-and distinguish those report choices from the GP target transformation; see the
-[choice/status map](bayesian-optimization.md#what-each-choice-belongs-to).
+The current objective wrapper and the reported BO runs score raw SSE.
+[Alternative population losses](#alternative-population-losses) record the
+other formulations considered for rate estimation. The
+[choice/status map](bayesian-optimization.md#what-each-choice-belongs-to)
+describes the separate GP target transformation.
 
 
 **State variables.** For all new integrations use `u = ln(x)` and `v = ln(y)`
@@ -31,7 +31,7 @@ rate estimation and synthetic data generation. Evaluate the raw-SSE loss in
 population units at the original observation times. With adaptive solvers,
 tolerances apply to the log states and accuracy must be checked in the reported units.
 
-The [saved seed-612 diagnostics](../benchmarks/2026-11-30/bo-five-parameterizations-10k-seed612/saved-run-diagnostics/README.md)
+The [saved seed-612 diagnostics](../benchmarks/archive/2026-11-30/bo-five-parameterizations-10k-seed612/saved-run-diagnostics/README.md)
 explain the choice. All 76 unresolved follow-ups had prey troughs below the float64
 range. A finite log population retains the state through such a trough. A zero
 from exponentiating that finite log for output represents rounding. It is
@@ -132,6 +132,44 @@ loss by solving the system for each candidate.
 
 - [Lecture 13, slides 4–5](<../../lecture-slides/CSDS 611 - Lecture 13 - Linear Regression.pdf#page=4>) gives the residual norm and the fixed-design least-squares problem.
 - [Lecture 20, slides 2 and 4](<../../lecture-slides/CSDS 611 - Lecture 20 - Bayesian Optimization - Surrogates.pdf#page=2>) connects a bounded search space to a scalar objective evaluated at each query.
+
+### Alternative population losses
+
+**Species-scaled least squares** measures each population error relative to
+that species' observed variation. Using the sample standard deviations
+$s_x\approx2.92$ and $s_y\approx5.13$ from the 27 observations, the loss is
+
+$$
+J_{\mathrm{sc}}(\theta)=\sum_{n=1}^{N}\left[
+\left(\frac{x_\theta(t_n)-x_n^{\mathrm{obs}}}{s_x}\right)^2+
+\left(\frac{y_\theta(t_n)-y_n^{\mathrm{obs}}}{s_y}\right)^2
+\right].
+$$
+
+This assigns more weight to a one-unit prey error because prey has the smaller
+observed standard deviation. The weights reflect population variation.
+The best constant predictions remain the arithmetic means for both species.
+
+**Log-population least squares** measures multiplicative disagreement. All 54
+observations are positive, and the loss also requires positive predictions.
+
+$$
+J_{\mathrm{logpop}}(\theta)=\sum_{n=1}^{N}\left[
+\left(\log\frac{x_\theta(t_n)}{x_n^{\mathrm{obs}}}\right)^2+
+\left(\log\frac{y_\theta(t_n)}{y_n^{\mathrm{obs}}}\right)^2
+\right].
+$$
+
+Predicting twice or half the observed population gives the same squared log
+residual. A given absolute error matters more at small observed populations.
+The best constant predictions are the geometric means
+$\exp(N^{-1}\sum_n \log x_n^{\mathrm{obs}})$ and
+$\exp(N^{-1}\sum_n \log y_n^{\mathrm{obs}})$.
+
+These alternatives change the population loss used for rate estimation.
+The log-SSE GP instead takes the logarithm after summing the squared
+population residuals. See the
+[population-loss applicability review](decision-ledger.md#population-loss-applicability-review--november-24).
 
 ## 2. Integrate once per objective call
 
