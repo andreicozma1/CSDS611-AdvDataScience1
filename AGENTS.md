@@ -10,8 +10,16 @@ For BO work, follow the [project guidance](final-project/AGENTS.md#optimization-
 and [method note](final-project/notes/bayesian-optimization.md). Distinguish the
 [GP, acquisition function, and acquisition optimizer](final-project/notes/bayesian-optimization.md#components-and-responsibilities)
 in descriptions and comparisons. Use the [BO terminology](final-project/notes/bayesian-optimization.md#terminology)
-to distinguish initial design points, acquisition initialization, and objective evaluations. The
+to distinguish initial design points, acquisition-search starting locations,
+and objective evaluations. The
 4,096-candidate experiments are archived, not main comparisons.
+When extending a figure, use the user's referenced plot as the starting point.
+Follow the [figure preservation rule](final-project/AGENTS.md#optimization-studies-and-figures)
+when adding results to final-project comparisons.
+The [historical fit-search archive](final-project/benchmarks/archived-fit-searches/README.md)
+records earlier search campaigns and the retained checked-fit baseline.
+Read the [current numerical strategy](final-project/notes/lotka-volterra-objective.md#current-numerical-strategy)
+and ledger before choosing an evaluator; historical solver settings are not current selections.
 
 ## Make choices together
 
@@ -36,6 +44,19 @@ Use the original assignment PDF to establish the question and requirements.
 Use lectures to find applicable methods, and label added assumptions and
 independent derivations. For the coin test, start with the
 [Assignment 2 instructions](assignment-2/AGENTS.md#lecture-evidence).
+
+### External method and API sources
+
+Keep annotated paper and documentation links in the existing topic notes;
+AGENTS.md files should route to the relevant sources, not repeat bibliographies.
+For final-project GP/BO work, use the
+[method sources](final-project/notes/bayesian-optimization.md#sources).
+Read the relevant section before adopting a technical claim or changing a
+method description. Record what the source supports and its section or page.
+Use papers for algorithms and version-matched official documentation for APIs;
+check dependency pins and runtime versions before applying API advice.
+Examples do not mandate our settings. Establish what we implemented or measured
+from code, configuration, and saved results, not external documentation.
 
 ### Lecture contents
 
@@ -99,6 +120,55 @@ This convention applies to student-authored solutions. Keep instructor-provided
 assignment prompts and source archives under their source filenames. Use the
 [lecture filename convention](lecture-slides/AGENTS.md#locate-only-the-necessary-material)
 for lecture files. Follow an explicit assignment submission filename if one is given.
+
+## Final clarity and agency review
+
+Before final-project prose or method-note edits, read the
+[report-writing guide](final-project/notes/report-writing.md) for the recurring
+failure patterns, good/bad examples, and review procedure.
+
+Before finalizing prose edits or ending a turn, reread the complete in-scope
+deliverable and the final reply without relying on the drafting conversation.
+For a report, include its introduction, body, captions, tables, and visible
+TODOs. Check clarity, coherence, paragraph focus, terminology, factual support,
+and who performs each action; fix in-scope writing problems before presenting
+the result. Report unresolved factual gaps or decisions rather than inventing
+answers. This review does not authorize unrelated edits or new experiments.
+
+Treat **anthropomorphism and misleading agency** as writing defects when a
+sentence assigns judgment, intention, or a decision to a design, dataset,
+formula, or model instead of naming the person or implemented procedure.
+State author choices explicitly and describe computations literally.
+
+For each calculation described, make its inputs, operation, outputs, and
+downstream use clear in the surrounding passage. Distinguish selected inputs
+from newly computed outputs, even when both are saved in one record. Replace
+vague phrases such as "provides," "using the evaluations," or "the results"
+when they hide those relationships; do not merely substitute "returns" for
+"provides" without checking what the operation actually returns.
+
+State required or choice-independent steps directly: "We fit the GP," not
+"We would fit the GP." Leave undecided selections and missing evidence in
+TODOs: "TODO: Choose and justify input scaling," not "We can scale the inputs."
+Keep factual explanations of alternatives in the prose, but do not turn an
+optional, unperformed comparison into a claim of completed work. Preserve
+genuine uncertainty, such as "numerical errors can affect the loss."
+
+| Avoid | Prefer |
+| --- | --- |
+| "A space-filling design chooses the rate vectors." | "We use a space-filling design to select the initial rate vectors." |
+| "The initial data decide whether to take logs." | "We use the initial data to assess whether to model the loss or its logarithm." |
+| "The GP learns and decides where to sample." | "We fit the GP to the evaluated rates and losses, then optimize the acquisition function." |
+| "The acquisition function selects the next query." | "We numerically optimize the acquisition function to select the next query." |
+| "Each evaluation provides rates and a loss." | "We select theta, compute J(theta), and use the rate–loss pair to fit the GP." |
+| "The solver gives the objective." | "The solver computes populations; we compare them with observations to calculate the loss." |
+| "We use the results for BO." | "We calculate acquisition scores from GP predictions and uncertainties, then optimize the acquisition function to select the next rates." |
+
+Keep accurate computational and mathematical statements, such as "the solver
+computes predictions," "the kernel specifies covariance," and "the figure
+shows measured errors." Review subjects and verbs in context; neither an
+inanimate subject nor an empty keyword search establishes a writing defect
+or a successful review.
 
 ## Student report voice and structure
 
@@ -181,6 +251,13 @@ justifies it; do not rewrite merely to satisfy a word-count rule.
    uniquely required choice when inputs were unspecified?
 8. In the rendered document, are body text, paragraph gaps, equations, and
    margins comfortable to read, with no crowded blocks or stranded headings?
+9. Does every decision or action have the correct actor, following the
+   [clarity and agency review](#final-clarity-and-agency-review), including
+   in captions and TODOs?
+10. Can the reader identify each calculation's inputs, computed outputs, and
+    how those outputs are used, without mistaking an input for a result?
+11. Is each method's purpose explained before its choices, with components,
+    one-time setup, and repeated algorithm stages clearly distinguished?
 
 For a new standalone LaTeX report with no required template, the current
 Assignment 2 source is a starting point for restrained formatting: 11-point
